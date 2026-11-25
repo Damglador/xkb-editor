@@ -32,10 +32,11 @@ public:
     Q_INVOKABLE void removeInclude(IncludesList* list, const int index) {
         push(new UndoCommand::RemoveInclude(list, index));
     }
-    Q_INVOKABLE void editText(QObject* target,  const QString property, const QString newText) {
+    Q_INVOKABLE void editText(QObject* target, const QString property, const QString newText) {
         push(new UndoCommand::EditText(target, property, newText));
     }
-    Q_INVOKABLE void setSymbol(Variant* variant, const QString keyname, const int level, const QString keysym) {
+    Q_INVOKABLE void setSymbol(Variant* variant, const QString keyname, const int level,
+                               const QString keysym) {
         push(new UndoCommand::SetSymbol(variant, keyname, level, keysym));
     }
     Q_INVOKABLE void moveElement(List* list, const int oldIndex, const int newIndex) {
