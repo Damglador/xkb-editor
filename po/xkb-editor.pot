@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xkb-editor\n"
 "Report-Msgid-Bugs-To: https://github.com/Damglador/xkb-editor/issues\n"
-"POT-Creation-Date: 2026-11-24 16:30+0100\n"
+"POT-Creation-Date: 2026-11-25 11:49+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -53,12 +53,12 @@ msgstr ""
 msgid "Copy include string"
 msgstr ""
 
-#: src/qml/ImportDialog.qml:13
+#: src/qml/ImportDialog.qml:14
 #, kde-format
 msgid "Import variants from %1"
 msgstr ""
 
-#: src/qml/ImportDialog.qml:22
+#: src/qml/ImportDialog.qml:23
 #, kde-format
 msgid "Imported %1"
 msgstr ""

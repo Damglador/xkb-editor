@@ -3,6 +3,7 @@
 #include <QObject>
 #include <QtLogging>
 #include <QtQmlIntegration>
+#include <QQmlEngine>
 
 #include "KeysymTable.h"
 #include "SymbolsFile.h"
@@ -33,6 +34,10 @@ public:
     Q_INVOKABLE void loadTestVariant() {
         m_file.load(u"/usr/share/xkeyboard-config-2/symbols/us"_s);
         // m_file.m_path = "/home/damglador/.config/xkb/symbols/test";
+    }
+
+    Q_INVOKABLE void noGC(QObject* obj) {
+        QQmlEngine::setObjectOwnership(obj, QQmlEngine::CppOwnership);
     }
 
 Q_SIGNALS:

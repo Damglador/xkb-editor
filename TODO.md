@@ -1,12 +1,14 @@
+# cpp port
 - Add preview
+
+
+# Features
 - UNDO
     - Renaming includes
 - Toggle for labels on modifier keys
-- Set file picker to only show text files
-- Throw a different error if failed to open a file rather than parse
-- Check if a file is a text file before trying to load it
 - Confirm exit if the top object of undoStack doesn't match with one saved during last save operation
 - Or check if toXkb() of current content matches to file's (easier)
+- Report two or more variants with the same id
 
 # Long term
 

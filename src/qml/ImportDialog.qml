@@ -10,14 +10,15 @@ import xkbeditor
 Kirigami.Dialog {
     id: importDialog
     property string fileName: (file.path.slice(file.path.lastIndexOf("/") + 1))
+    property list<bool> selected: []
     title: i18n("Import variants from %1", fileName)
     preferredWidth: Kirigami.Units.gridUnit * 20
     standardButtons: Kirigami.Dialog.Ok | Kirigami.Dialog.Cancel
     onAccepted: {
         for (let i = 0; i < file.variants.rowCount(); i++) {
             let variant = file.variants.get(i);
-            if (variant.checked) {
-                variant.setParent(Bridge.file.variants);
+            if (selected[i] ?? false) {
+                Bridge.noGC(variant);
                 Bridge.file.variants.append(variant);
                 Bridge.notify(i18n("Imported %1", variant.id));
             }
@@ -54,11 +55,12 @@ Kirigami.Dialog {
             id: listItem
             required property var modelData
             required property var variant
+            required property int index
             text: variant.id
             property string subtitle: variant.name
             width: listView.width - listView.leftMargin - listView.rightMargin
-            checked: variant.checked
-            onClicked: variant.checked = checked
+            checked: importDialog.selected[index] ?? false
+            onClicked: importDialog.selected[index] = checked
             Controls.ToolTip {
                 id: tooltip
                 visible: listItem.hovered
