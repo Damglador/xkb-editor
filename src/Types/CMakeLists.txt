@@ -20,5 +20,4 @@ target_link_libraries(xkb-types
     xkb-parser
     xkbcommon
     Qt6::Core
-    Qt6::Quick
 )
