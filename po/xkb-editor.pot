@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xkb-editor\n"
 "Report-Msgid-Bugs-To: https://github.com/Damglador/xkb-editor/issues\n"
-"POT-Creation-Date: 2026-11-25 11:49+0100\n"
+"POT-Creation-Date: 2026-11-26 10:39+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -38,17 +38,17 @@ msgid "Confirm"
 msgstr ""
 
 #: src/qml/EditorComponents/IncludeMenu.qml:70
-#: src/qml/EditorComponents/IncludesChips.qml:115
+#: src/qml/EditorComponents/IncludesChips.qml:124
 #, kde-format
 msgid "Add include"
 msgstr ""
 
-#: src/qml/EditorComponents/IncludesChips.qml:97
+#: src/qml/EditorComponents/IncludesChips.qml:106
 #, kde-format
 msgid "Copy file path"
 msgstr ""
 
-#: src/qml/EditorComponents/IncludesChips.qml:102
+#: src/qml/EditorComponents/IncludesChips.qml:111
 #, kde-format
 msgid "Copy include string"
 msgstr ""
@@ -333,12 +333,12 @@ msgstr ""
 msgid "Remove %1"
 msgstr ""
 
-#: src/UndoCommands.h:182
+#: src/UndoCommands.h:184
 #, kde-format
 msgid "Set keysym of %1 to %2"
 msgstr ""
 
-#: src/UndoCommands.h:205
+#: src/UndoCommands.h:207
 #, kde-format
 msgid "Move %1"
 msgstr ""

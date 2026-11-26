@@ -28,8 +28,8 @@ Controls.Menu {
             }
         } else {
             if (menu.include) {
-                menu.include.path = pathField.text;
-                menu.include.variant = variantField.text;
+                undoStack.editText(menu.include, "path", pathField.text)
+                undoStack.editText(menu.include, "variant", variantField.text)
                 root.variant.reloadIncludes();
             }
         }

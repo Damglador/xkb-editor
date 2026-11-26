@@ -33,6 +33,15 @@ Flow {
                         chip.text = item.include.toString();
                     }
                 }
+                Connections {
+                    target: item.include
+                    function onPathChanged() {
+                        chip.text = item.include.toString();
+                    }
+                    function onVariantChanged() {
+                        chip.text = item.include.toString();
+                    }
+                }
 
                 onClicked: chipMenu.open()
                 checkable: false

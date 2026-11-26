@@ -2,8 +2,6 @@
 - Add preview
 
 # Features
-- UNDO
-    - Renaming includes
 - Toggle for labels on modifier keys
 - Report two or more variants with the same id
 

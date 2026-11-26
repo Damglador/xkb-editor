@@ -139,6 +139,8 @@ public:
     EditText(QObject* target, const QString property, const QString newText)
         : m_target(target), m_property(property.toLocal8Bit()), m_newText(newText),
           m_oldText(m_target->property(m_property.constData()).toString()) {
+        if (m_oldText == m_newText)
+            setObsolete(true);
         setText(m_oldText + u" → "_s + m_newText);
     };
     void undo() override { m_target->setProperty(m_property.constData(), QVariant(m_oldText)); }
