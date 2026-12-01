@@ -78,19 +78,11 @@ void parseXkbSymbols(const shared_ptr<Ast> ast, QList<Variant*>* list, QObject* 
     }
 }
 
-int variantsFromFile(QString filePath, QList<Variant*>* list, QObject* parent) {
+int variantsFromString(string content, QList<Variant*>* list, QObject* parent) {
     peg::parser parser(grammar);
 
     shared_ptr<Ast> ast;
     parser.enable_ast(true, false, { "key_prop", "statement" });
-
-    string content;
-    int openError = readToString(filePath.toStdString(), content);
-    if (openError)
-        return openError;
-
-    if (content.empty())
-        return ERROR_EMPTY_FILE;
 
     if (!parser.parse(content, ast)) {
         return ERROR_PARSING;
@@ -99,4 +91,16 @@ int variantsFromFile(QString filePath, QList<Variant*>* list, QObject* parent) {
     parseXkbSymbols(ast, list, parent);
 
     return SUCESS;
+}
+
+int variantsFromFile(QString filePath, QList<Variant*>* list, QObject* parent) {
+    string content;
+    int openError = readToString(filePath.toStdString(), content);
+    if (openError)
+        return openError;
+
+    if (content.empty())
+        return ERROR_EMPTY_FILE;
+
+    return variantsFromString(content, list, parent);
 }
