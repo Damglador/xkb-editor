@@ -1,7 +1,9 @@
 #include <QMetaEnum>
 #include <algorithm>
 
+#include "Enums.h"
 #include "Variant.h"
+#include "macros.h"
 
 void Variant::addFlag(QString name) {
     auto meta = QMetaEnum::fromType<Enums::Flag>();
@@ -13,7 +15,7 @@ void Variant::removeFlag(QString name) {
     m_flags &= ~Enums::Flags::fromInt(meta.keyToValue(name.toUpper().toUtf8().data()));
     Q_EMIT flagsChanged();
 }
-QStringList Variant::flags() {
+QStringList Variant::flagsList() {
     auto meta = QMetaEnum::fromType<Enums::Flag>();
     QByteArray keys = meta.valueToKeys(m_flags);
     return QString::fromUtf8(keys).toLower().split(QLatin1Char('|'), Qt::SkipEmptyParts);
@@ -52,8 +54,8 @@ QString Variant::getSymbolOrFallback(QString keyname, int level, bool searchSelf
 
 QString Variant::toXkb() {
     QStringList lines;
-    if (flags().length() != 0)
-        lines.append(flags().join(u" "_s));
+    if (flagsList().length() != 0)
+        lines.append(flagsList().join(u" "_s));
     lines.append(u"xkb_symbols \"%1\" {"_s.arg(m_id));
 
     if (!m_name.isEmpty()) {

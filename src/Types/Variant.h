@@ -20,7 +20,7 @@ class Variant : public QObject {
     Q_PROPERTY(QString        name              READ name       WRITE setName       NOTIFY nameChanged   )
     Q_PROPERTY(QString        keytype           READ keytype    WRITE setKeytype    NOTIFY keytypeChanged)
     Q_PROPERTY(QString        source            READ source     WRITE setSource     NOTIFY sourceChanged )
-    Q_PROPERTY(QStringList    flags             READ flags                          NOTIFY flagsChanged  )
+    Q_PROPERTY(QStringList    flags             READ flagsList                      NOTIFY flagsChanged  )
     Q_PROPERTY(QStringList    availableFlags    READ availableFlags                 NOTIFY flagsChanged  )
     Q_PROPERTY(IncludesList*  includes          READ includes   CONSTANT)
     Q_PROPERTY(Keymap*        keymap            READ keymap     CONSTANT)
@@ -39,7 +39,8 @@ public:
 
     void addFlag(QString name);
     void removeFlag(QString name);
-    QStringList flags();
+    Enums::Flags flags() { return m_flags; };
+    QStringList flagsList();
     QStringList availableFlags();
 
     IncludesList* includes() { return &m_includes; }

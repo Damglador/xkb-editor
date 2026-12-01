@@ -30,7 +30,7 @@ private Q_SLOTS:
         Variant variant;
         variant.addFlag(u"default"_s);
         variant.addFlag(u"partial"_s);
-        QCOMPARE(variant.flags().join(u", "_s), u"default, partial"_s);
+        QCOMPARE(variant.flagsList().join(u", "_s), u"default, partial"_s);
     }
     void testSymbols() {
         Variant variant;
