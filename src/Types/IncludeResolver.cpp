@@ -1,9 +1,10 @@
+#include <QFileInfo>
+#include <qalgorithms.h>
+
 #include "Enums.h"
 #include "Variant.h"
 #include "macros.h"
 #include "xkb.h"
-#include <qalgorithms.h>
-
 #include "IncludeResolver.h"
 
 namespace IncludeResolver {
