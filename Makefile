@@ -17,7 +17,7 @@ build: pot
 
 .PHONY: pot
 pot:
-	find src/ -name *.cpp -o -name *.h -o -name *.qml | sort | xargs xgettext ${EXTOPTS} -o po/xkb-editor.pot
+	find src/ -name '*.cpp' -o -name '*.h' -o -name '*.qml' | sort | xargs xgettext ${EXTOPTS} -o po/xkb-editor.pot
 
 .PHONY: test
 test:
