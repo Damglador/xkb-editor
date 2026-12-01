@@ -11,6 +11,8 @@ add_library(xkb-types
     List.h
     IncludesList.h
     VariantsList.h
+    IncludeResolver.h
+    IncludeResolver.cpp
     ../getchar.cpp
     ../getchar.h
 )

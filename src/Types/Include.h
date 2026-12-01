@@ -21,7 +21,6 @@ class Include : public QObject {
 
     PROP(QString, path,      setPath     )
     PROP(QString, variant,   setVariant  )
-    PROP(QString, file,      setFile     )
     // clang-format on
 public:
     Include(QString path, QString variant, QObject* parent = nullptr);
@@ -31,9 +30,11 @@ public:
     // TODO: resolve variables in path of includes
     // TODO: use regex or parse files
     // because there can be newlines between xkb_symbols and variant name
-    Q_SLOT void updateFile();
+    QString file() const;
 
     Q_INVOKABLE QString toString() const;
 
     static Include* fromString(const QString string, QObject* parent = nullptr);
+Q_SIGNALS:
+    void fileChanged();
 };

@@ -4,6 +4,7 @@
 #include "Enums.h"
 #include "Variant.h"
 #include "macros.h"
+#include "IncludeResolver.h"
 
 void Variant::addFlag(QString name) {
     auto meta = QMetaEnum::fromType<Enums::Flag>();
@@ -49,7 +50,24 @@ QString Variant::getSymbol(const QString keyname, const int level) const {
 }
 
 QString Variant::getSymbolOrFallback(QString keyname, int level, bool searchSelf) {
-    return QStringLiteral();
+    QString keysym;
+    if (searchSelf) {
+        keysym = getSymbol(keyname, level);
+        if (!isImplicit(keysym)) {
+            return keysym;
+        }
+    }
+    for (int i = 0; i < m_includes.count(); i++) {
+        Variant* variant = IncludeResolver::variantFromInclude(m_includes.get(i));
+        if (variant) {
+            QString result = variant->getSymbolOrFallback(keyname, level, searchSelf = true);
+            if (!isImplicit(result)) {
+                keysym = result;
+            }
+        }
+    }
+
+    return keysym;
 }
 
 QString Variant::toXkb() {

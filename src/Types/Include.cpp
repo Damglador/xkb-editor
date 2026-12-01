@@ -1,4 +1,5 @@
 #include "Include.h"
+#include "IncludeResolver.h"
 
 Include::Include(QString path, QString variant, QObject* parent) : QObject(parent) {
     m_path = path;
@@ -11,42 +12,12 @@ Include::Include(QString path, QObject* parent) : QObject(parent) {
 }
 
 void Include::init() {
-    connect(this, &Include::pathChanged, this, &Include::updateFile);
-    connect(this, &Include::variantChanged, this, &Include::updateFile);
-    updateFile();
+    connect(this, &Include::pathChanged, this, &Include::fileChanged);
+    connect(this, &Include::variantChanged, this, &Include::fileChanged);
 }
 
-// TODO: resolve variables in path of includes
-// TODO: use regex or parse files
-// because there can be newlines between xkb_symbols and variant name
-void Include::updateFile() {
-    const char* path = NULL;
-
-    for (uint i = 0; i < xkb_context_num_include_paths(xkb_context_default); i++) {
-        path = xkb_context_include_path_get(xkb_context_default, i);
-        if (path == NULL)
-            break;
-        QFile file(QString::fromLocal8Bit(path) + u"/symbols/"_s + m_path);
-        if (!file.exists())
-            continue;
-        if (m_variant.isEmpty()) {
-            setFile(file.fileName());
-            return;
-        } else {
-            if (!file.open(QFile::ReadOnly | QFile::Text))
-                break;
-            QTextStream stream(&file);
-            QString line;
-            do {
-                line = stream.readLine();
-                if (line.contains(u"xkb_symbols \"%1\""_s.arg(m_variant))) {
-                    setFile(file.fileName());
-                    return;
-                }
-            } while (!line.isNull());
-        }
-    }
-    setFile(QString());
+QString Include::file() const {
+    return IncludeResolver::getIncludeEntry(this).filePath;
 }
 
 QString Include::toString() const {
