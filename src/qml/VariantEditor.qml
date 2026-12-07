@@ -93,10 +93,12 @@ Item {
 
                 Controls.Popup {
                     anchors.centerIn: parent
+                    background: Item {}
                     visible: !root.variant
                     closePolicy: Controls.Popup.NoAutoClose
-                    Controls.Label {
+                    Kirigami.PlaceholderMessage {
                         text: i18n("No variant to edit")
+                        explanation: i18n("Open a file or add a variant in the sidebar.")
                     }
                 }
             }
