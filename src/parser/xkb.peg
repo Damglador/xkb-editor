@@ -29,7 +29,7 @@ include <- "include" < STRING >
 modifier_map <- "modifier_map" MODIFIER "{" (KEYCODE / KEYSYM) ("," (KEYCODE / KEYSYM))* "}" ";"
 
 # TODO: I do not care to actually do anything with this one, so it's a stub
-virtual_modifiers <- < "virtual_modifiers" IDENT ";" >
+virtual_modifiers <- "virtual_modifiers" < IDENT > ";"
 
 key <- MERGEMODE? "key" KEYCODE key_props ";"
 
@@ -44,8 +44,8 @@ key_prop <- key_syms
 
 key_syms <- ("symbols" ("[" GROUP "]")? "=")? "[" KEYSYM? ("," KEYSYM)* "]"
 key_type <- "type" ("[" GROUP "]")? "=" KEYTYPE
-key_acts <- "actions" ("[" GROUP "]")? "=" "[" action ("," action)* "]"
-action <- ACTION "(" .* ")"
+key_acts <- "actions" ("[" GROUP "]")? "=" "[" action? ("," action)* "]"
+action <- ACTION "(" IDENT "=" IDENT ("," IDENT "=" IDENT)* ")"
 repeat <- "repeat" "=" BOOL
 key_virtmod <- ("virtualModifiers" / "virtualMods") "=" IDENT
 # https://xkbcommon.org/doc/current/keymap-text-format-v1-v2.html#the-xkb_symbols-section under Type section
