@@ -18,18 +18,16 @@ Controls.Menu {
 
     function action() {
         if (menu.type == IncludeMenu.Type.Add) {
-            if (undoStack.addInclude(root.variant.includes, {
-                "path": pathField.text,
-                "variant": variantField.text
-            })) {
+            if (pathField.text) {
+                undoStack.addInclude(root.variant.includes, pathField.text + "(" + variantField.text + ")");
                 pathField.text = "";
                 variantField.text = "";
                 menu.close();
             }
         } else {
             if (menu.include) {
-                undoStack.editText(menu.include, "path", pathField.text)
-                undoStack.editText(menu.include, "variant", variantField.text)
+                undoStack.editText(menu.include, "path", pathField.text);
+                undoStack.editText(menu.include, "variant", variantField.text);
                 root.variant.reloadIncludes();
             }
         }
