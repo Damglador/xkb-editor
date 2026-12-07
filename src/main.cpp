@@ -22,7 +22,8 @@ int main(int argc, char* argv[]) {
     KIconTheme::initTheme();
     QApplication app(argc, argv);
     QApplication::setOrganizationName(u"damglador"_s);
-    QApplication::setApplicationName(APPNAME);
+    QApplication::setApplicationName(APPID);
+    QApplication::setApplicationDisplayName(APPNAME);
     QApplication::setDesktopFileName(APPID);
     QApplication::setWindowIcon(QIcon::fromTheme(u"input-keyboard"_s));
 

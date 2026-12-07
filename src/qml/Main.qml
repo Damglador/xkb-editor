@@ -14,7 +14,7 @@ import xkbeditor
 Kirigami.ApplicationWindow {
     id: window
 
-    title: Bridge.file.path ? Qt.application.name + " — " + Bridge.file.path : Qt.application.name
+    title: Bridge.file.path ?? Application.displayName
 
     minimumWidth: Kirigami.Units.gridUnit * 46
     minimumHeight: Kirigami.Units.gridUnit * 22
