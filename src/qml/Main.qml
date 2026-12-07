@@ -132,7 +132,7 @@ Kirigami.ApplicationWindow {
     }
 
     property bool closing: false
-    onClosing: (close) => {
+    onClosing: close => {
         close.accepted = closing;
         destructive(() => {
             closing = true;
