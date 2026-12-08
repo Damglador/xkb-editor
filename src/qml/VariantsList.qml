@@ -25,6 +25,44 @@ Kirigami.ScrollablePage {
             Kirigami.Heading {
                 text: i18n("Variants")
             }
+            Kirigami.Badge {
+                id: duplicateIndicator
+                property var duplicates
+                icon.source: "dialog-warning"
+                visible: duplicates.length != 0
+                background: Item {}
+                Controls.ToolTip.text: i18n("Duplicate variants: %1\nMultiple variants with the same id will overwrite each other.", duplicates.join(", "))
+                Connections {
+                    target: root.file.variants
+                    function onRowsInserted() {
+                        duplicateIndicator.updateDuplicates();
+                    }
+                    function onRowsRemoved() {
+                        duplicateIndicator.updateDuplicates();
+                    }
+                    function onDataChanged() {
+                        duplicateIndicator.updateDuplicates();
+                    }
+                    function onModelReset() {
+                        duplicateIndicator.updateDuplicates();
+                    }
+                }
+                function updateDuplicates() {
+                    const model = root.file.variants;
+                    const seen = new Set();
+                    const dupes = new Set();
+
+                    for (let i = 0; i < model.count(); i++) {
+                        const id = model.get(i).id;
+                        if (seen.has(id)) {
+                            dupes.add(id);
+                        }
+                        seen.add(id);
+                    }
+
+                    duplicates = Array.from(dupes);
+                }
+            }
             Item {
                 Layout.fillWidth: true
             }
@@ -91,6 +129,7 @@ Kirigami.ScrollablePage {
                         Layout.alignment: Qt.AlignVCenter
                         title: listItemRoot.title
                         subtitle: listItemRoot.subtitle
+                        color: duplicateIndicator.duplicates.includes(title) ? Kirigami.Theme.neutralTextColor : Kirigami.Theme.textColor
                         selected: listItem.highlighted || listItem.down
                         font: listItem.font
                     }
@@ -139,6 +178,7 @@ Kirigami.ScrollablePage {
                         editField.forceActiveFocus();
                     } else {
                         undoStack.editText(root.file.variants.get(listItemRoot.index), "id", editField.text);
+                        duplicateIndicator.updateDuplicates()
                     }
                 }
 
