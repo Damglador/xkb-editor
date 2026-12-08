@@ -153,55 +153,55 @@ Item {
             }
         }
 
-        GridLayout {
-            uniformCellWidths: true
-            columnSpacing: Kirigami.Units.largeSpacing
-            Flow {
-                Layout.preferredWidth: 1
-                Layout.column: 0
-                Layout.fillWidth: true
-                spacing: Kirigami.Units.mediumSpacing
-                Controls.Label {
-                    text: "L3M:"
-                    topPadding: Kirigami.Units.smallSpacing
-                    Controls.ToolTip.text: i18n("Level 3 modifiers")
-                    Controls.ToolTip.visible: hh3.hovered
-                    HoverHandler {
-                        id: hh3
-                    }
-                }
-                Repeater {
-                    model: root.variant.level3Mods
-                    delegate: modifierBadgeComponent
-                }
-                Item {
-                    Layout.fillWidth: true
-                }
-            }
-
-            Flow {
-                // visible: false
-                Layout.preferredWidth: 1
-                Layout.column: 1
-                Layout.fillWidth: true
-                spacing: Kirigami.Units.mediumSpacing
-                Controls.Label {
-                    text: i18n("L5M:")
-                    topPadding: Kirigami.Units.smallSpacing
-                    Controls.ToolTip.text: i18n("Level 5 modifiers")
-                    Controls.ToolTip.visible: hh5.hovered
-                    HoverHandler {
-                        id: hh5
-                    }
-                }
-                Repeater {
-                    model: root.variant.level5Mods
-                    delegate: modifierBadgeComponent
-                }
-                Item {
-                    Layout.fillWidth: true
-                }
-            }
-        }
+        // GridLayout {
+        //     uniformCellWidths: true
+        //     columnSpacing: Kirigami.Units.largeSpacing
+        //     Flow {
+        //         Layout.preferredWidth: 1
+        //         Layout.column: 0
+        //         Layout.fillWidth: true
+        //         spacing: Kirigami.Units.mediumSpacing
+        //         Controls.Label {
+        //             text: "L3M:"
+        //             topPadding: Kirigami.Units.smallSpacing
+        //             Controls.ToolTip.text: i18n("Level 3 modifiers")
+        //             Controls.ToolTip.visible: hh3.hovered
+        //             HoverHandler {
+        //                 id: hh3
+        //             }
+        //         }
+        //         Repeater {
+        //             model: root.variant.level3Mods
+        //             delegate: modifierBadgeComponent
+        //         }
+        //         Item {
+        //             Layout.fillWidth: true
+        //         }
+        //     }
+        //
+        //     Flow {
+        //         // visible: false
+        //         Layout.preferredWidth: 1
+        //         Layout.column: 1
+        //         Layout.fillWidth: true
+        //         spacing: Kirigami.Units.mediumSpacing
+        //         Controls.Label {
+        //             text: i18n("L5M:")
+        //             topPadding: Kirigami.Units.smallSpacing
+        //             Controls.ToolTip.text: i18n("Level 5 modifiers")
+        //             Controls.ToolTip.visible: hh5.hovered
+        //             HoverHandler {
+        //                 id: hh5
+        //             }
+        //         }
+        //         Repeater {
+        //             model: root.variant.level5Mods
+        //             delegate: modifierBadgeComponent
+        //         }
+        //         Item {
+        //             Layout.fillWidth: true
+        //         }
+        //     }
+        // }
     }
 }
