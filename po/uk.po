@@ -7,10 +7,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: xkb-editor\n"
-"Report-Msgid-Bugs-To: https://github.com/Damglador/xkb-editor/"
-"issues\n"
-"POT-Creation-Date: 2026-11-24 16:30+0100\n"
-"PO-Revision-Date: 2026-11-24 16:33+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/Damglador/xkb-editor/issues\n"
+"POT-Creation-Date: 2026-12-08 11:34+0100\n"
+"PO-Revision-Date: 2026-12-08 11:36+0100\n"
 "Last-Translator: Vsevolod «Damglador» Stopchanskyi "
 "<vse.stopchanskyi@gmail.com>\n"
 "Language-Team: \n"
@@ -25,48 +24,48 @@ msgstr ""
 msgid "Add flag"
 msgstr "Додати прапорець"
 
-#: src/qml/EditorComponents/IncludeMenu.qml:43
+#: src/qml/EditorComponents/IncludeMenu.qml:41
 #, kde-format
 msgid "Path"
 msgstr "Шлях"
 
-#: src/qml/EditorComponents/IncludeMenu.qml:51
+#: src/qml/EditorComponents/IncludeMenu.qml:49
 #, kde-format
 msgid "Variant"
 msgstr "Варіант"
 
-#: src/qml/EditorComponents/IncludeMenu.qml:62
+#: src/qml/EditorComponents/IncludeMenu.qml:60
 #, kde-format
 msgid "Confirm"
 msgstr "Підтвердити"
 
-#: src/qml/EditorComponents/IncludeMenu.qml:70
-#: src/qml/EditorComponents/IncludesChips.qml:115
+#: src/qml/EditorComponents/IncludeMenu.qml:68
+#: src/qml/EditorComponents/IncludesChips.qml:124
 #, kde-format
 msgid "Add include"
 msgstr "Додати"
 
-#: src/qml/EditorComponents/IncludesChips.qml:97
+#: src/qml/EditorComponents/IncludesChips.qml:106
 #, kde-format
 msgid "Copy file path"
 msgstr "Копіювати шлях файлу"
 
-#: src/qml/EditorComponents/IncludesChips.qml:102
+#: src/qml/EditorComponents/IncludesChips.qml:111
 #, kde-format
 msgid "Copy include string"
 msgstr "Копіювати"
 
-#: src/qml/ImportDialog.qml:13
+#: src/qml/ImportDialog.qml:14
 #, kde-format
 msgid "Import variants from %1"
 msgstr "Імпортувати варіанти з %1"
 
-#: src/qml/ImportDialog.qml:22
+#: src/qml/ImportDialog.qml:23
 #, kde-format
 msgid "Imported %1"
 msgstr "Імпортовано %1"
 
-#: src/qml/KeysymTable.qml:19 src/qml/MenuBar.qml:97
+#: src/qml/KeysymTable.qml:19 src/qml/MenuBar.qml:119
 #, kde-format
 msgid "Keysym table"
 msgstr "Таблиця xkb символів"
@@ -176,32 +175,47 @@ msgstr "Вигляд"
 msgid "Show legends"
 msgstr "Показувати гравіювання"
 
-#: src/qml/MenuBar.qml:72
+#: src/qml/MenuBar.qml:73
 #, kde-format
 msgid "Show fallback characters"
 msgstr "Показувати символи з додатків"
 
-#: src/qml/MenuBar.qml:78
+#: src/qml/MenuBar.qml:80
 #, kde-format
 msgid "Variants sidebar"
 msgstr "Бічна панель варіантів"
 
-#: src/qml/MenuBar.qml:85
+#: src/qml/MenuBar.qml:87
+#, kde-format
+msgid "Preview output file"
+msgstr "Переглянути кінцевий файл"
+
+#: src/qml/MenuBar.qml:96
+#, kde-format
+msgid "Open source file"
+msgstr "Відкрити файл"
+
+#: src/qml/MenuBar.qml:101
+#, kde-format
+msgid "Open source file directory"
+msgstr "Відкрити директорію файлу"
+
+#: src/qml/MenuBar.qml:107
 #, kde-format
 msgid "Help"
 msgstr "Довідка"
 
-#: src/qml/MenuBar.qml:87
+#: src/qml/MenuBar.qml:109
 #, kde-format
 msgid "Unicode table"
 msgstr "Таблиця Unicode"
 
-#: src/qml/MenuBar.qml:92
+#: src/qml/MenuBar.qml:114
 #, kde-format
 msgid "Xkb documentation"
 msgstr "Документація xkb"
 
-#: src/qml/MenuBar.qml:102
+#: src/qml/MenuBar.qml:124
 #, kde-format
 msgid "About"
 msgstr "Про програму"
@@ -231,77 +245,76 @@ msgstr "Назва:"
 msgid "Preview"
 msgstr "Перегляд"
 
-#: src/qml/VariantEditor.qml:99
+#: src/qml/VariantEditor.qml:100
 #, kde-format
 msgid "No variant to edit"
 msgstr "Немає варіанту для редагування"
 
-#: src/qml/VariantEditor.qml:119
+#: src/qml/VariantEditor.qml:101
+#, kde-format
+msgid "Open a file or add a variant in the sidebar."
+msgstr "Відкрийте файл або додайте варіант у бічній панелі."
+
+#: src/qml/VariantEditor.qml:121
 #, kde-format
 msgid "Level:"
 msgstr "Рівень:"
 
-#: src/qml/VariantEditor.qml:130
+#: src/qml/VariantEditor.qml:132
 #, kde-format
 msgid "Default"
 msgstr "Стандартний"
 
-#: src/qml/VariantEditor.qml:130
+#: src/qml/VariantEditor.qml:132
 #, kde-format
 msgid "Shift"
 msgstr "Shift"
 
-#: src/qml/VariantEditor.qml:130
+#: src/qml/VariantEditor.qml:132
 #, kde-format
 msgid "L3M"
 msgstr "L3M"
 
-#: src/qml/VariantEditor.qml:130
+#: src/qml/VariantEditor.qml:132
 #, kde-format
 msgid "L3M + Shift"
 msgstr "L3M + Shift"
-
-#: src/qml/VariantEditor.qml:165
-#, kde-format
-msgid "Level 3 modifiers"
-msgstr "Модифікатори 3-го рівня"
-
-#: src/qml/VariantEditor.qml:187
-#, kde-format
-msgid "L5M:"
-msgstr "L5M:"
-
-#: src/qml/VariantEditor.qml:189
-#, kde-format
-msgid "Level 5 modifiers"
-msgstr "Модифікатори 5-го рівня"
 
 #: src/qml/VariantsList.qml:26
 #, kde-format
 msgid "Variants"
 msgstr "Варіанти"
 
-#: src/qml/VariantsList.qml:32
+#: src/qml/VariantsList.qml:34
+#, kde-format
+msgid ""
+"Duplicate variants: %1\n"
+"Multiple variants with the same id will overwrite each other."
+msgstr ""
+"Варіанти-дублікати: %1\n"
+"Варіанти з однаковими ідентифікаторами перезаписуватимуть один-одного."
+
+#: src/qml/VariantsList.qml:70
 #, kde-format
 msgid "Reload from opened file"
 msgstr "Перезавантажити з файлу"
 
-#: src/qml/VariantsList.qml:32
+#: src/qml/VariantsList.qml:70
 #, kde-format
 msgid "No file path to load from"
 msgstr "Немає шляху для завантаження"
 
-#: src/qml/VariantsList.qml:109
+#: src/qml/VariantsList.qml:148
 #, kde-format
 msgid "Rename"
 msgstr "Перейменувати"
 
-#: src/qml/VariantsList.qml:120
+#: src/qml/VariantsList.qml:159
 #, kde-format
 msgid "Delete"
 msgstr "Видалити"
 
-#: src/qml/VariantsList.qml:179
+#: src/qml/VariantsList.qml:219
 #, kde-format
 msgid "Add variant"
 msgstr "Додати варіант"
@@ -336,12 +349,24 @@ msgstr "Додати %1"
 msgid "Remove %1"
 msgstr "Вилучити %1"
 
-#: src/UndoCommands.h:182
+#: src/UndoCommands.h:184
 #, kde-format
 msgid "Set keysym of %1 to %2"
 msgstr "Виставити символ %2 для %1"
 
-#: src/UndoCommands.h:205
+#: src/UndoCommands.h:207
 #, kde-format
 msgid "Move %1"
 msgstr "Пересунути %1"
+
+#, kde-format
+#~ msgid "Level 3 modifiers"
+#~ msgstr "Модифікатори 3-го рівня"
+
+#, kde-format
+#~ msgid "L5M:"
+#~ msgstr "L5M:"
+
+#, kde-format
+#~ msgid "Level 5 modifiers"
+#~ msgstr "Модифікатори 5-го рівня"
