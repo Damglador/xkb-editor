@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xkb-editor\n"
 "Report-Msgid-Bugs-To: https://github.com/Damglador/xkb-editor/issues\n"
-"POT-Creation-Date: 2026-12-08 11:05+0100\n"
+"POT-Creation-Date: 2026-12-08 11:34+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -63,7 +63,7 @@ msgstr ""
 msgid "Imported %1"
 msgstr ""
 
-#: src/qml/KeysymTable.qml:19 src/qml/MenuBar.qml:105
+#: src/qml/KeysymTable.qml:19 src/qml/MenuBar.qml:119
 #, kde-format
 msgid "Keysym table"
 msgstr ""
@@ -173,37 +173,47 @@ msgstr ""
 msgid "Show legends"
 msgstr ""
 
-#: src/qml/MenuBar.qml:72
+#: src/qml/MenuBar.qml:73
 #, kde-format
 msgid "Show fallback characters"
 msgstr ""
 
-#: src/qml/MenuBar.qml:78
+#: src/qml/MenuBar.qml:80
 #, kde-format
 msgid "Variants sidebar"
 msgstr ""
 
-#: src/qml/MenuBar.qml:84
+#: src/qml/MenuBar.qml:87
 #, kde-format
 msgid "Preview output file"
 msgstr ""
 
-#: src/qml/MenuBar.qml:93
+#: src/qml/MenuBar.qml:96
+#, kde-format
+msgid "Open source file"
+msgstr ""
+
+#: src/qml/MenuBar.qml:101
+#, kde-format
+msgid "Open source file directory"
+msgstr ""
+
+#: src/qml/MenuBar.qml:107
 #, kde-format
 msgid "Help"
 msgstr ""
 
-#: src/qml/MenuBar.qml:95
+#: src/qml/MenuBar.qml:109
 #, kde-format
 msgid "Unicode table"
 msgstr ""
 
-#: src/qml/MenuBar.qml:100
+#: src/qml/MenuBar.qml:114
 #, kde-format
 msgid "Xkb documentation"
 msgstr ""
 
-#: src/qml/MenuBar.qml:110
+#: src/qml/MenuBar.qml:124
 #, kde-format
 msgid "About"
 msgstr ""
@@ -266,21 +276,6 @@ msgstr ""
 #: src/qml/VariantEditor.qml:132
 #, kde-format
 msgid "L3M + Shift"
-msgstr ""
-
-#: src/qml/VariantEditor.qml:167
-#, kde-format
-msgid "Level 3 modifiers"
-msgstr ""
-
-#: src/qml/VariantEditor.qml:189
-#, kde-format
-msgid "L5M:"
-msgstr ""
-
-#: src/qml/VariantEditor.qml:191
-#, kde-format
-msgid "Level 5 modifiers"
 msgstr ""
 
 #: src/qml/VariantsList.qml:26
