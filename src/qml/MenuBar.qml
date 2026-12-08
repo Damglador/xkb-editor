@@ -64,18 +64,21 @@ Controls.MenuBar {
         title: i18n("View")
         Kirigami.Action {
             text: i18n("Show legends")
+            icon.source: "input-keyboard"
             checkable: true
             checked: ViewSettings.showLegends
             onToggled: ViewSettings.showLegends = checked
         }
         Kirigami.Action {
             text: i18n("Show fallback characters")
+            icon.source: "character-set"
             checkable: true
             checked: ViewSettings.showFallbacks
             onToggled: ViewSettings.showFallbacks = checked
         }
         Kirigami.Action {
             text: i18n("Variants sidebar")
+            icon.source: "view-left-close"
             checkable: true
             checked: ViewSettings.variantsSidebar
             onToggled: ViewSettings.variantsSidebar = checked
