@@ -80,6 +80,25 @@ Controls.MenuBar {
             checked: ViewSettings.variantsSidebar
             onToggled: ViewSettings.variantsSidebar = checked
         }
+        Kirigami.Action {
+            text: i18n("Preview output file")
+            icon.source: "format-text-code"
+            onTriggered: previewDialog.open()
+        }
+        FilePreview {
+            id: previewDialog
+            file: Bridge.file
+        }
+        Kirigami.Action {
+            text: i18n("Open source file")
+            icon.source: "text-plain"
+            onTriggered: Qt.openUrlExternally("file://" + Bridge.file.path)
+        }
+        Kirigami.Action {
+            text: i18n("Open source file directory")
+            icon.source: "directory"
+            onTriggered: Qt.openUrlExternally("file://" + Bridge.file.path.substring(0, Bridge.file.path.lastIndexOf('/')))
+        }
     }
     Controls.Menu {
         title: i18n("Help")

@@ -40,6 +40,7 @@ ecm_target_qml_sources(xkb-editor
     qml/KeysymTable.qml
     qml/MenuBar.qml
     qml/ImportDialog.qml
+    qml/FilePreview.qml
     qml/EditorPage.qml
     qml/VariantEditor.qml
     qml/About.qml
