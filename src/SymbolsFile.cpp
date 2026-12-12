@@ -1,8 +1,8 @@
 #include <KLocalization>
 #include <QUrl>
 
-#include "parser/xkb.h"
 #include "SymbolsFile.h"
+#include "parser/xkb.h"
 
 using namespace Qt::Literals::StringLiterals;
 
@@ -66,8 +66,12 @@ void SymbolsFile::clear() {
 QString SymbolsFile::toXkb() {
     QString result;
     QStringList variants;
+    Variant* variant;
     for (int i = 0; i < m_variants.length(); i++) {
-        variants.append(m_variants.get(i)->toXkb());
+        variant = m_variants.get(i);
+        if (variant) {
+            variants.append(variant->toXkb());
+        }
     }
     return variants.join(u"\n"_s);
 }
