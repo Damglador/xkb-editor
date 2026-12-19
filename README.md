@@ -33,10 +33,6 @@ Check out https://github.com/Damglador/xkb-editor/releases for packages for your
 - kirigami (The KDE QML module, consequently all QML stuff)
 - qqc2-desktop-style
 - kitemmodels
-- python
-- pyside6
-- python-lark
-- python-pydantic
 - libxkbcommon
 
 # Run
@@ -44,7 +40,7 @@ Check out https://github.com/Damglador/xkb-editor/releases for packages for your
 ```
 git clone https://github.com/Damglador/xkb-editor
 cd xkb-editor
-pythom -m xkbeditor
+make run
 ```
 
 # Screenshots
