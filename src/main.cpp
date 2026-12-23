@@ -1,17 +1,12 @@
+#include <KAboutData>
 #include <KIconTheme>
 #include <KLocalization>
 #include <KLocalizedQmlContext>
-#include <KLocalizedString>
 #include <QApplication>
 #include <QIcon>
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
-#include <QUrl>
 #include <QtQml>
-#include <kaboutdata.h>
-#include <qapplication.h>
-#include <qbitarray.h>
-#include <qcoreapplication.h>
 
 using namespace Qt::Literals::StringLiterals;
 
