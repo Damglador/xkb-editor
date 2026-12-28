@@ -6,8 +6,11 @@
 #include <QQmlEngine>
 
 #include "KeysymTable.h"
+#include "Registry/Registry.h"
 #include "SymbolsFile.h"
 #include "getchar.h"
+
+using XkbRegistry::RegistryFile;
 
 class Bridge : public QObject {
     Q_OBJECT
@@ -15,9 +18,12 @@ class Bridge : public QObject {
     QML_ELEMENT
 
     Q_PROPERTY(SymbolsFile* file READ file CONSTANT)
+    Q_PROPERTY(RegistryFile* registry READ registry CONSTANT)
     Q_PROPERTY(KeysymTableModel* keysymTable READ keysymTable CONSTANT)
 
     SymbolsFile m_file = SymbolsFile(this);
+    RegistryFile m_registry =
+        RegistryFile(u"/usr/share/xkeyboard-config-2/rules/evdev.xml"_s, this);
     KeysymTableModel* m_keysymTable = new KeysymTableModel(this);
 
 public:
@@ -27,6 +33,7 @@ public:
         connect(&m_file, &SymbolsFile::fileLoaded, this, &Bridge::fileChanged);
     }
     SymbolsFile* file() { return &m_file; }
+    RegistryFile* registry() { return &m_registry; }
     KeysymTableModel* keysymTable() { return m_keysymTable; }
     Q_SLOT void print(QString message) { qDebug() << message; }
 

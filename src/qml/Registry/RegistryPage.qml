@@ -1,0 +1,41 @@
+import QtCore
+import QtQuick
+import QtQuick.Controls as Controls
+
+import org.kde.kirigami as Kirigami
+
+import xkbeditor
+
+Kirigami.Page {
+    id: page
+    // required property var file
+    globalToolBarStyle: Kirigami.ApplicationHeaderStyle.None
+    padding: 0
+
+    Controls.SplitView {
+        anchors.fill: parent
+        LayoutList {
+            id: layoutList
+            layoutList: Bridge.registry.layoutList
+
+            visible: ViewSettings.variantsSidebar
+            Controls.SplitView.preferredWidth: Kirigami.Units.gridUnit * 12
+            Controls.SplitView.maximumWidth: page.width / 2
+            // Controls.SplitView.minimumWidth: Kirigami.Units.gridUnit * 7
+            // z: editorView.z + 1
+        }
+        EntryEditor {
+            id: editorView
+        }
+        handle: Kirigami.Separator {}
+        Component.onCompleted: restoreState(settings.splitView)
+        Component.onDestruction: settings.splitView = saveState()
+    }
+
+    Settings {
+        id: settings
+        category: "RegistryEditor"
+        location: Paths.stateFile
+        property var splitView
+    }
+}

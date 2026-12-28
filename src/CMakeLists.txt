@@ -1,5 +1,6 @@
 add_subdirectory(Types)
 add_subdirectory(parser)
+add_subdirectory(Registry)
 # cpp-peglib won't compile otherwise
 kde_target_enable_exceptions(xkb-parser PRIVATE)
 
@@ -43,6 +44,10 @@ ecm_target_qml_sources(xkb-editor
     qml/FilePreview.qml
     qml/EditorPage.qml
     qml/VariantEditor.qml
+    qml/Registry/EntryEditor.qml
+    qml/Registry/RegistryPage.qml
+    qml/Registry/LayoutList.qml
+    qml/Registry/ConfigItemForm.qml
     qml/About.qml
     qml/VariantsList.qml
 )
@@ -68,6 +73,7 @@ target_link_libraries(xkb-editor
     PRIVATE
     xkb-types
     xkb-parser
+    xkb-registry
     Qt6::Quick
     Qt6::Qml
     Qt6::Gui
@@ -78,6 +84,7 @@ target_link_libraries(xkb-editor
     KF6::CoreAddons
     KF6::IconThemes
     PkgConfig::xkbcommon
+    Qt6::Xml
 )
 
 install(TARGETS xkb-editor ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})

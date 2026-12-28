@@ -35,3 +35,11 @@ ecm_add_test(parser/test_keysymdef.cpp
     Qt6::Test
     Qt6::Core
 )
+
+ecm_add_test(test_Registry.cpp
+    TEST_NAME test-registry
+    LINK_LIBRARIES
+    xkb-registry
+    Qt6::Test
+    Qt6::Core
+)
