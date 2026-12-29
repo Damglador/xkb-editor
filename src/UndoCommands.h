@@ -1,8 +1,8 @@
 #pragma once
 
+#include <KLocalization>
 #include <QObject>
 #include <QUndoCommand>
-#include <KLocalization>
 
 #include "IncludesList.h"
 #include "Variant.h"
@@ -209,12 +209,8 @@ public:
 
     int id() const override { return Command::MoveElement; }
 
-    void undo() override {
-        m_list->move(m_newIndex, m_oldIndex);
-    }
-    void redo() override {
-        m_list->move(m_oldIndex, m_newIndex);
-    }
+    void undo() override { m_list->move(m_newIndex, m_oldIndex); }
+    void redo() override { m_list->move(m_oldIndex, m_newIndex); }
 
     bool mergeWith(const QUndoCommand* other) override {
         if (id() != other->id())
@@ -233,4 +229,4 @@ public:
         return true;
     }
 };
-}
+} // namespace UndoCommand
