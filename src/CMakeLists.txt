@@ -44,12 +44,13 @@ ecm_target_qml_sources(xkb-editor
     qml/FilePreview.qml
     qml/EditorPage.qml
     qml/VariantEditor.qml
+    qml/About.qml
+    qml/VariantsList.qml
+# Xkb Registry
     qml/Registry/EntryEditor.qml
     qml/Registry/RegistryPage.qml
     qml/Registry/LayoutList.qml
     qml/Registry/ConfigItemForm.qml
-    qml/About.qml
-    qml/VariantsList.qml
 )
 
 set(QML_SETTINGS

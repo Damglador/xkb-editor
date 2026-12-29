@@ -19,56 +19,129 @@ Kirigami.ScrollablePage {
         explanation: i18n("Open a file or add a layout in the sidebar.")
     }
 
-    Loader {
-        active: page.layout
-        sourceComponent: layoutForm
+    Kirigami.Dialog {
+        id: variantDialog
+        property var variant
+        title: i18n("Editing variant «%1»", variant ? variant.name : "N/A")
+        contentItem: ConfigItemForm {
+            configItem: variantDialog.variant
+            nameInfo: i18n("ID of the variant in the layout's symbols file. Required.")
+            descriptionInfo: i18n("Human-readable variant name.")
+            shortDescriptionInfo: i18n("Usually an ISO 639 Set 1 language code.")
+        }
+        padding: Kirigami.Units.largeSpacing
+        customFooterActions: [
+            Kirigami.Action {
+                text: i18n("Delete")
+                icon.source: "edit-delete"
+                onTriggered: deletePrompt.open()
+            }
+        ]
+        Kirigami.PromptDialog {
+            id: deletePrompt
+            title: i18n("Delete variant?")
+            subtitle: i18n("Do you want to delete this variant from the list?")
+            standardButtons: Kirigami.Dialog.Yes | Kirigami.Dialog.No
+            onAccepted: {
+                page.layout.variantList.remove(variantDialog.variant);
+                variantDialog.close();
+            }
+        }
     }
 
-    Component {
-        id: layoutForm
-        ColumnLayout {
-            visible: page.layout
-            ConfigItemForm {
-                configItem: page.layout
-            }
-            RowLayout {
-                Controls.Label {
-                    text: "Variant List"
+    function editVariant(variant) {
+        variantDialog.variant = variant;
+        variantDialog.open();
+    }
+
+    RowLayout {
+        visible: page.layout
+        ConfigItemForm {
+            id: form
+            configItem: page.layout
+            Layout.fillWidth: true
+            Layout.preferredWidth: 1
+            Layout.alignment: Qt.AlignTop
+            nameInfo: i18n("Name of the corresponding symbols file. Required.")
+            descriptionInfo: i18n("Human-readable layout name.")
+            shortDescriptionInfo: i18n("Usually an ISO 639 Set 1 language code.")
+        }
+        Kirigami.Card {
+            Layout.alignment: Qt.AlignTop
+            Layout.fillWidth: true
+            Layout.preferredWidth: 1
+            padding: 0
+            header: ColumnLayout {
+                Kirigami.Heading {
+                    topPadding: Kirigami.Units.largeSpacing
+                    leftPadding: Kirigami.Units.largeSpacing
+                    text: i18n("Variant List")
                 }
                 Kirigami.Separator {
                     Layout.fillWidth: true
-                    Kirigami.FormData.isSection: true
                 }
             }
-
-            Controls.ScrollView {
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                Kirigami.StyleHints.showFramedBackground: true
-                clip: true
-                Layout.minimumHeight: Kirigami.Units.gridUnit * 8
-                contentItem: ListView {
+            contentItem: ColumnLayout {
+                spacing: 0
+                Repeater {
                     id: variantsList
-                    model: ListModel {
-                        ListElement {
-                            name: "sus"
-                            description: "amongus"
-                        }
-                    }
+                    model: page.layout.variantList
                     delegate: Controls.ItemDelegate {
                         id: listItemRoot
-                        required property var name
-                        required property var description
-                        width: variantsList.width - variantsList.leftMargin - variantsList.rightMargin
+                        required property var index
+                        required property var variant
+                        // FOR SOME FUCKING REASON THEY'RE NOT EQUAL BY DEFAULT
+                        // WHAT THE FUCK KDE
+                        topPadding: bottomPadding
+                        Layout.fillWidth: true
                         contentItem: RowLayout {
                             Kirigami.TitleSubtitle {
-                                title: listItemRoot.name
-                                subtitle: listItemRoot.description
+                                title: listItemRoot.variant.name
+                                subtitle: listItemRoot.variant.description
                                 Layout.fillWidth: true
                             }
                             Controls.Button {
+                                visible: listItemRoot.hovered
                                 icon.source: "document-edit"
+                                onClicked: page.editVariant(listItemRoot.variant)
                             }
+                        }
+                    }
+                }
+                Kirigami.PlaceholderMessage {
+                    Layout.minimumHeight: Kirigami.Units.gridUnit * 2.25
+                    visible: variantsList.count == 0
+                    text: i18n("Nothing here")
+                }
+                Item {
+                    Layout.fillHeight: true
+                }
+            }
+            footer: ColumnLayout {
+                Kirigami.Separator {
+                    Layout.fillWidth: true
+                }
+                Kirigami.ActionTextField {
+                    id: field
+                    placeholderText: i18n("Variant name")
+                    Layout.fillWidth: true
+                    Layout.leftMargin: Kirigami.Units.smallSpacing
+                    Layout.rightMargin: Kirigami.Units.smallSpacing
+                    Layout.bottomMargin: Kirigami.Units.smallSpacing
+                    rightActions: Kirigami.Action {
+                        icon.name: "document-send"
+                        text: i18n("Add variant")
+                        tooltip: text
+                        onTriggered: field.addVariant()
+                    }
+                    onAccepted: {
+                        addVariant();
+                        focus = false;
+                    }
+                    function addVariant() {
+                        if (field.text) {
+                            page.layout.variantList.add(field.text);
+                            field.text = "";
                         }
                     }
                 }

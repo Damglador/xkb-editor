@@ -1,15 +1,11 @@
 #pragma once
 
-#include <QAbstractListModel>
+#include <QDomDocument>
+#include <QDomElement>
 #include <QFile>
 #include <QObject>
 #include <QString>
 #include <QStringList>
-#include <QXmlStreamReader>
-#include <QtXml/qdom.h>
-#include <qnamespace.h>
-#include <qobject.h>
-#include <qtmetamacros.h>
 
 #include "LayoutList.h"
 #include "macros.h"

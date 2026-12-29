@@ -111,17 +111,8 @@ Kirigami.ScrollablePage {
                         selected: listItem.highlighted || listItem.down
                         font: listItem.font
                     }
-                }
-                RowLayout {
-                    anchors.right: listItem.right
-                    anchors.rightMargin: Kirigami.Units.smallSpacing
-                    anchors.verticalCenter: parent.verticalCenter
-                    spacing: 0
-
-                    z: parent.z + 1
-                    visible: listItem.hovered
-
                     Controls.Button {
+                        visible: listItem.hovered
                         icon.name: "edit-delete-remove"
                         text: i18n("Delete")
                         Controls.ToolTip.text: text
@@ -142,6 +133,7 @@ Kirigami.ScrollablePage {
         delegate: delegateComponent
         clip: true
         topMargin: Kirigami.Units.smallSpacing
+        currentIndex: page.layoutList.currentIndex
         onCurrentIndexChanged: {
             page.layoutList.currentIndex = currentIndex;
         }
@@ -155,14 +147,14 @@ Kirigami.ScrollablePage {
         }
         Kirigami.ActionTextField {
             id: field
-            placeholderText: i18n("Add layout")
+            placeholderText: i18n("Layout name")
             Layout.fillWidth: true
             Layout.leftMargin: Kirigami.Units.smallSpacing
             Layout.rightMargin: Kirigami.Units.smallSpacing
             Layout.bottomMargin: Kirigami.Units.smallSpacing
             rightActions: Kirigami.Action {
                 icon.name: "document-send"
-                text: field.placeholderText
+                text: i18n("Add layout")
                 tooltip: text
                 onTriggered: field.addEntry()
             }

@@ -9,32 +9,40 @@ import org.kde.kirigami as Kirigami
 Kirigami.FormLayout {
     id: form
     required property var configItem
+    property string nameInfo
+    property string descriptionInfo
+    property string shortDescriptionInfo
     RowLayout {
         Kirigami.FormData.label: i18n("Name")
         Controls.TextField {
-            text: form.configItem.name
+            text: form.configItem ? form.configItem.name : ""
+            onTextEdited: form.configItem.name = text
         }
         Kirigami.ContextualHelpButton {
-            toolTipText: i18n("Name of the coresponding symbols file.")
+            visible: form.nameInfo
+            toolTipText: form.nameInfo
         }
     }
     RowLayout {
         Kirigami.FormData.label: i18n("Description")
         Controls.TextField {
-            text: form.configItem.description
+            text: form.configItem ? form.configItem.description : ""
+            onTextEdited: form.configItem.description = text
         }
         Kirigami.ContextualHelpButton {
-            toolTipText: i18n("Human-readable layout name.")
+            visible: form.descriptionInfo
+            toolTipText: form.descriptionInfo
         }
     }
     RowLayout {
         Kirigami.FormData.label: i18n("Short Description")
         Controls.TextField {
-            text: form.configItem.shortDescription
+            text: form.configItem ? form.configItem.shortDescription : ""
+            onTextEdited: form.configItem.shortDescription = text
         }
         Kirigami.ContextualHelpButton {
-            toolTipText: i18n("ISO 639 Set 1 language code. Click for more info.")
-            onClicked: Qt.openUrlExternally("https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes")
+            visible: form.shortDescriptionInfo
+            toolTipText: form.shortDescriptionInfo
         }
     }
     Flow {

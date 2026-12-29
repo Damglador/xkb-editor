@@ -42,4 +42,5 @@ ecm_add_test(test_Registry.cpp
     xkb-registry
     Qt6::Test
     Qt6::Core
+    Qt6::Xml
 )

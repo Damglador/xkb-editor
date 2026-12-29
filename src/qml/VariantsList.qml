@@ -216,14 +216,14 @@ Kirigami.ScrollablePage {
         }
         Kirigami.ActionTextField {
             id: field
-            placeholderText: i18n("Add variant")
+            placeholderText: i18n("Variant ID")
             Layout.fillWidth: true
             Layout.leftMargin: Kirigami.Units.smallSpacing
             Layout.rightMargin: Kirigami.Units.smallSpacing
             Layout.bottomMargin: Kirigami.Units.smallSpacing
             rightActions: Kirigami.Action {
                 icon.name: "document-send"
-                text: field.placeholderText
+                text: i18n("Add variant")
                 tooltip: text
                 onTriggered: field.addVariant()
             }

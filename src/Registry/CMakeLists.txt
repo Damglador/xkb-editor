@@ -5,6 +5,7 @@ add_library(xkb-registry
     Layout.h
     Registry.h
     LayoutList.h
+    VariantList.h
     ConfigItem.h
 )
 
