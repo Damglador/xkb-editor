@@ -13,7 +13,6 @@ Kirigami.Page {
     id: page
     title: KI18n.i18n("Layout editor")
     required property var file
-    // globalToolBarStyle: Kirigami.ApplicationHeaderStyle.None
     padding: 0
     actions: [
         Kirigami.Action {

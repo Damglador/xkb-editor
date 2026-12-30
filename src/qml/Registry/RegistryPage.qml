@@ -9,8 +9,6 @@ import xkbeditor
 
 Kirigami.Page {
     id: page
-    // required property var file
-    globalToolBarStyle: Kirigami.ApplicationHeaderStyle.None
     title: KI18n.i18n("Registry editor")
     padding: 0
 
