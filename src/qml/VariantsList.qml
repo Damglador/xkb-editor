@@ -27,7 +27,7 @@ Kirigami.ScrollablePage {
             }
             Kirigami.Badge {
                 id: duplicateIndicator
-                property var duplicates
+                property list<string> duplicates: []
                 icon.source: "dialog-warning"
                 visible: duplicates.length != 0
                 background: Item {}
