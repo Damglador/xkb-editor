@@ -10,16 +10,33 @@ import xkbeditor
 Kirigami.Dialog {
     id: previewDialog
     property SymbolsFile file
+    property string text
     preferredWidth: Kirigami.Units.gridUnit * 20
 
-
-    Kirigami.SelectableLabel {
-        id: textField
-        wrapMode: TextEdit.NoWrap
-        readOnly: true
-        font: Kirigami.Theme.fixedWidthFont
+    Loader {
+        sourceComponent: previewDialog.text ? textComponent : placeholderComponenet
     }
+
+    Component {
+        id: placeholderComponenet
+        Kirigami.LoadingPlaceholder {}
+    }
+
+    Component {
+        id: textComponent
+        Kirigami.SelectableLabel {
+            id: textField
+            text: previewDialog.text
+            wrapMode: TextEdit.NoWrap
+            readOnly: true
+            font: Kirigami.Theme.fixedWidthFont
+        }
+    }
+
     onOpened: {
-        textField.text = previewDialog.file.toXkb();
+        previewDialog.text = previewDialog.file.toXkb();
+    }
+    onClosed: {
+        previewDialog.text = "";
     }
 }
