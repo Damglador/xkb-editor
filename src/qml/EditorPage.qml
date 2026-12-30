@@ -54,33 +54,17 @@ Kirigami.Page {
                 shortcut: StandardKey.SaveAs
             }
             Kirigami.Action {
-                text: KI18n.i18n("Open source file")
+                separator: true
+            }
+            Kirigami.Action {
+                text: KI18n.i18n("Open in a text editor")
                 icon.source: "text-plain"
                 onTriggered: Qt.openUrlExternally("file://" + Bridge.file.path)
             }
             Kirigami.Action {
-                text: KI18n.i18n("Open source file directory")
+                text: KI18n.i18n("Open source directory")
                 icon.source: "directory"
                 onTriggered: Qt.openUrlExternally("file://" + Bridge.file.path.substring(0, Bridge.file.path.lastIndexOf('/')))
-            }
-        },
-        Kirigami.Action {
-            text: KI18n.i18n("View")
-            icon.source: "quickview"
-
-            Kirigami.Action {
-                text: KI18n.i18n("Show legends")
-                icon.source: "input-keyboard"
-                checkable: true
-                checked: ViewSettings.showLegends
-                onToggled: ViewSettings.showLegends = checked
-            }
-            Kirigami.Action {
-                text: KI18n.i18n("Show fallback characters")
-                icon.source: "character-set"
-                checkable: true
-                checked: ViewSettings.showFallbacks
-                onToggled: ViewSettings.showFallbacks = checked
             }
         },
         Kirigami.Action {
@@ -94,25 +78,45 @@ Kirigami.Page {
             onTriggered: importFileDialog.open()
         },
         Kirigami.Action {
-            text: KI18n.i18n("Help")
-            icon.source: "help-info"
-            displayHint: Kirigami.DisplayHint.IconOnly
-
-            Kirigami.Action {
-                text: KI18n.i18n("Unicode table")
-                icon.name: "open-link-symbolic"
-                onTriggered: Qt.openUrlExternally("https://symbl.cc/en/unicode-table/")
-            }
-            Kirigami.Action {
-                text: KI18n.i18n("Xkb documentation")
-                icon.name: "open-link-symbolic"
-                onTriggered: Qt.openUrlExternally("https://xkbcommon.org/doc/current/keymap-text-format-v1-v2.html#the-xkb_symbols-section")
-            }
-            Kirigami.Action {
-                text: KI18n.i18n("Keysym table")
-                icon.name: "table"
-                onTriggered: keysymTable.show()
-            }
+            separator: true
+        },
+        Kirigami.Action {
+            text: KI18n.i18n("Show legends")
+            displayHint: Kirigami.DisplayHint.AlwaysHide
+            icon.source: "input-keyboard"
+            checkable: true
+            checked: ViewSettings.showLegends
+            onToggled: ViewSettings.showLegends = checked
+        },
+        Kirigami.Action {
+            text: KI18n.i18n("Show fallback characters")
+            displayHint: Kirigami.DisplayHint.AlwaysHide
+            icon.source: "character-set"
+            checkable: true
+            checked: ViewSettings.showFallbacks
+            onToggled: ViewSettings.showFallbacks = checked
+        },
+        Kirigami.Action {
+            separator: true
+            displayHint: Kirigami.DisplayHint.AlwaysHide
+        },
+        Kirigami.Action {
+            text: KI18n.i18n("Unicode table")
+            displayHint: Kirigami.DisplayHint.AlwaysHide
+            icon.name: "open-link-symbolic"
+            onTriggered: Qt.openUrlExternally("https://symbl.cc/en/unicode-table/")
+        },
+        Kirigami.Action {
+            text: KI18n.i18n("Xkb documentation")
+            displayHint: Kirigami.DisplayHint.AlwaysHide
+            icon.name: "open-link-symbolic"
+            onTriggered: Qt.openUrlExternally("https://xkbcommon.org/doc/current/keymap-text-format-v1-v2.html#the-xkb_symbols-section")
+        },
+        Kirigami.Action {
+            text: KI18n.i18n("Keysym table")
+            displayHint: Kirigami.DisplayHint.AlwaysHide
+            icon.name: "table"
+            onTriggered: keysymTable.show()
         }
     ]
 
