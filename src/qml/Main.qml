@@ -4,8 +4,6 @@ import QtCore
 import QtCore as QtCore
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Dialogs
-import Qt.labs.platform as Platform
 
 import org.kde.kirigami as Kirigami
 
@@ -42,22 +40,6 @@ Kirigami.ApplicationWindow {
         id: undoStack
     }
 
-    Loader {
-        id: importDialogLoader
-        active: false
-        sourceComponent: ImportDialog {
-            y: parent ? Math.round(((parent && parent.height) - implicitHeight) / 2) + Kirigami.Units.gridUnit * 2 * (1 - opacity) : 0 // move animation
-        }
-        function load(filePath) {
-            active = true;
-            item.load(filePath);
-        }
-        Connections {
-            target: importDialogLoader.item
-            function onClosed() {
-                importDialogLoader.active = false;
-            }
-        }
     }
 
     Connections {
@@ -126,11 +108,6 @@ Kirigami.ApplicationWindow {
         visible: false
     }
 
-    KeysymTable {
-        id: keysymTable
-        visible: false
-    }
-
     property bool closing: false
     onClosing: close => {
         close.accepted = closing;
@@ -177,35 +154,5 @@ Kirigami.ApplicationWindow {
             postAction = callback;
             open();
         }
-    }
-    Platform.FileDialog {
-        id: openDialog
-        title: i18n("Open xkb layout")
-        fileMode: FileDialog.OpenFile
-
-        onAccepted: Bridge.file.load(file)
-        folder: StandardPaths.standardLocations(StandardPaths.ConfigLocation)[0] + "/xkb/symbols"
-    }
-    Platform.FileDialog {
-        id: saveDialog
-        title: i18n("Save xkb layout")
-        fileMode: FileDialog.SaveFile
-
-        onAccepted: {
-            let result = Bridge.file.write(file);
-            if (result) {
-                undoStack.setClean();
-                Bridge.file.path = file;
-            }
-        }
-        folder: StandardPaths.standardLocations(StandardPaths.ConfigLocation)[0] + "/xkb/symbols"
-    }
-    Platform.FileDialog {
-        id: importFileDialog
-        title: i18n("Import variants from xkb layout")
-        fileMode: FileDialog.OpenFile
-
-        onAccepted: importDialogLoader.load(file)
-        folder: "file:///usr/share/xkeyboard-config-2/symbols/"
     }
 }
