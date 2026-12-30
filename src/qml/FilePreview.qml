@@ -33,8 +33,10 @@ Kirigami.Dialog {
         }
     }
 
-    onOpened: {
-        previewDialog.text = previewDialog.file.toXkb();
+    onVisibleChanged: {
+        if (visible) {
+            previewDialog.text = previewDialog.file.toXkb();
+        }
     }
     onClosed: {
         previewDialog.text = "";
