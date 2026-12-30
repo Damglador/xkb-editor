@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Controls as Controls
 
 import org.kde.kirigami as Kirigami
+import org.kde.ki18n
 
 import xkbeditor
 
@@ -103,12 +104,12 @@ Flow {
 
                 Controls.ContextMenu.menu: Controls.Menu {
                     Controls.MenuItem {
-                        text: i18n("Copy file path")
+                        text: KI18n.i18n("Copy file path")
                         icon.name: "edit-copy"
                         onTriggered: Bridge.copyText(item.include.file)
                     }
                     Controls.MenuItem {
-                        text: i18n("Copy include string")
+                        text: KI18n.i18n("Copy include string")
                         icon.name: "edit-copy"
                         onTriggered: Bridge.copyText(item.include.toString())
                     }
@@ -121,7 +122,7 @@ Flow {
 
     Controls.Button {
         id: addButton
-        text: i18n("Add include")
+        text: KI18n.i18n("Add include")
         icon.name: "add"
         display: Controls.AbstractButton.IconOnly
         implicitHeight: Kirigami.Units.gridUnit * 1.6

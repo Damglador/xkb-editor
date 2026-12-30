@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Controls as Controls
 
 import org.kde.kirigami as Kirigami
+import org.kde.ki18n
 
 Flow {
     spacing: Kirigami.Units.smallSpacing
@@ -21,7 +22,7 @@ Flow {
     }
     Controls.Button {
         id: button
-        text: i18n("Add flag")
+        text: KI18n.i18n("Add flag")
         icon.name: "add"
         display: Controls.AbstractButton.IconOnly
         implicitHeight: Kirigami.Units.gridUnit * 1.6

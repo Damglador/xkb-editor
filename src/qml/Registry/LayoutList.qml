@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import QtQuick.Controls as Controls
 
 import org.kde.kirigami as Kirigami
+import org.kde.ki18n
 
 Kirigami.ScrollablePage {
     id: page
@@ -24,7 +25,7 @@ Kirigami.ScrollablePage {
             anchors.fill: parent
 
             Kirigami.Heading {
-                text: i18n("Layouts")
+                text: KI18n.i18n("Layouts")
             }
             Kirigami.Badge {
                 id: duplicateIndicator
@@ -32,7 +33,7 @@ Kirigami.ScrollablePage {
                 icon.source: "dialog-warning"
                 visible: duplicates.length != 0
                 background: Item {}
-                Controls.ToolTip.text: i18n("Duplicate layouts: %1\nMultiple layouts with the same name will overwrite each other.", duplicates.join(", "))
+                Controls.ToolTip.text: KI18n.i18n("Duplicate layouts: %1\nMultiple layouts with the same name will overwrite each other.", duplicates.join(", "))
                 Connections {
                     target: page.layoutList
                     function onRowsInserted() {
@@ -114,7 +115,7 @@ Kirigami.ScrollablePage {
                     Controls.Button {
                         visible: listItem.hovered
                         icon.name: "edit-delete-remove"
-                        text: i18n("Delete")
+                        text: KI18n.i18n("Delete")
                         Controls.ToolTip.text: text
                         Controls.ToolTip.visible: hovered
                         Controls.ToolTip.delay: Kirigami.Units.toolTipDelay
@@ -147,14 +148,14 @@ Kirigami.ScrollablePage {
         }
         Kirigami.ActionTextField {
             id: field
-            placeholderText: i18n("Layout name")
+            placeholderText: KI18n.i18n("Layout name")
             Layout.fillWidth: true
             Layout.leftMargin: Kirigami.Units.smallSpacing
             Layout.rightMargin: Kirigami.Units.smallSpacing
             Layout.bottomMargin: Kirigami.Units.smallSpacing
             rightActions: Kirigami.Action {
                 icon.name: "document-send"
-                text: i18n("Add layout")
+                text: KI18n.i18n("Add layout")
                 tooltip: text
                 onTriggered: field.addEntry()
             }

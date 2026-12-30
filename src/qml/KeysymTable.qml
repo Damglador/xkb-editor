@@ -6,6 +6,7 @@ import QtQuick.Controls as Controls
 
 import org.kde.kitemmodels
 import org.kde.kirigami as Kirigami
+import org.kde.ki18n
 
 import xkbeditor
 
@@ -16,7 +17,7 @@ Kirigami.ApplicationWindow {
 
     pageStack.initialPage: Kirigami.ScrollablePage {
         id: keysymTablePage
-        title: i18n("Keysym table")
+        title: KI18n.i18n("Keysym table")
         globalToolBarStyle: Kirigami.ApplicationHeaderStyle.ToolBar
 
         actions: [
@@ -104,7 +105,7 @@ Kirigami.ApplicationWindow {
 
     Kirigami.Dialog {
         id: copyrightSheet
-        title: i18n("Copyright for keysymdef.h")
+        title: KI18n.i18n("Copyright for keysymdef.h")
         Kirigami.SelectableLabel {
             Layout.fillWidth: true
             padding: Kirigami.Units.largeSpacing
@@ -114,7 +115,7 @@ Kirigami.ApplicationWindow {
     }
     Kirigami.Dialog {
         id: docSheet
-        title: i18n("About keysymdef.h")
+        title: KI18n.i18n("About keysymdef.h")
         ColumnLayout {
             width: docSheet.width
             Kirigami.SelectableLabel {
@@ -122,7 +123,7 @@ Kirigami.ApplicationWindow {
                 padding: Kirigami.Units.largeSpacing
                 wrapMode: Text.WordWrap
                 textFormat: Text.PlainText
-                text: i18n(
+                text: KI18n.i18n(
 `Information in this table, copyright as well as the section below are parsed
 from /usr/include/X11/keysymdef.h or pre-packaged keysymdef.h,
 if one is not available on your system.

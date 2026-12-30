@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import QtQuick.Controls as Controls
 
 import org.kde.kirigami as Kirigami
+import org.kde.ki18n
 
 Kirigami.ScrollablePage {
     id: root
@@ -23,7 +24,7 @@ Kirigami.ScrollablePage {
             anchors.fill: parent
 
             Kirigami.Heading {
-                text: i18n("Variants")
+                text: KI18n.i18n("Variants")
             }
             Kirigami.Badge {
                 id: duplicateIndicator
@@ -31,7 +32,7 @@ Kirigami.ScrollablePage {
                 icon.source: "dialog-warning"
                 visible: duplicates.length != 0
                 background: Item {}
-                Controls.ToolTip.text: i18n("Duplicate variants: %1\nMultiple variants with the same id will overwrite each other.", duplicates.join(", "))
+                Controls.ToolTip.text: KI18n.i18n("Duplicate variants: %1\nMultiple variants with the same id will overwrite each other.", duplicates.join(", "))
                 Connections {
                     target: root.file.variants
                     function onRowsInserted() {
@@ -67,7 +68,7 @@ Kirigami.ScrollablePage {
                 Layout.fillWidth: true
             }
             Controls.Button {
-                text: enabled ? i18n("Reload from opened file") : i18n("No file path to load from")
+                text: enabled ? KI18n.i18n("Reload from opened file") : KI18n.i18n("No file path to load from")
                 display: Controls.AbstractButton.IconOnly
                 icon.name: "reload"
                 Controls.ToolTip.text: text
@@ -145,7 +146,7 @@ Kirigami.ScrollablePage {
 
                     Controls.Button {
                         icon.name: "edit-rename"
-                        text: i18n("Rename")
+                        text: KI18n.i18n("Rename")
                         Controls.ToolTip.text: text
                         Controls.ToolTip.visible: hovered
                         Controls.ToolTip.delay: Kirigami.Units.toolTipDelay
@@ -156,7 +157,7 @@ Kirigami.ScrollablePage {
                     }
                     Controls.Button {
                         icon.name: "edit-delete-remove"
-                        text: i18n("Delete")
+                        text: KI18n.i18n("Delete")
                         Controls.ToolTip.text: text
                         Controls.ToolTip.visible: hovered
                         Controls.ToolTip.delay: Kirigami.Units.toolTipDelay
@@ -216,14 +217,14 @@ Kirigami.ScrollablePage {
         }
         Kirigami.ActionTextField {
             id: field
-            placeholderText: i18n("Variant ID")
+            placeholderText: KI18n.i18n("Variant ID")
             Layout.fillWidth: true
             Layout.leftMargin: Kirigami.Units.smallSpacing
             Layout.rightMargin: Kirigami.Units.smallSpacing
             Layout.bottomMargin: Kirigami.Units.smallSpacing
             rightActions: Kirigami.Action {
                 icon.name: "document-send"
-                text: i18n("Add variant")
+                text: KI18n.i18n("Add variant")
                 tooltip: text
                 onTriggered: field.addVariant()
             }

@@ -5,6 +5,7 @@ import QtQuick.Controls as Controls
 import QtQuick.Layouts
 
 import org.kde.kirigami as Kirigami
+import org.kde.ki18n
 
 import xkbeditor
 
@@ -15,32 +16,32 @@ Kirigami.ScrollablePage {
     Kirigami.PlaceholderMessage {
         visible: !page.layout
         anchors.centerIn: parent
-        text: i18n("No layout entry to edit")
-        explanation: i18n("Open a file or add a layout in the sidebar.")
+        text: KI18n.i18n("No layout entry to edit")
+        explanation: KI18n.i18n("Open a file or add a layout in the sidebar.")
     }
 
     Kirigami.Dialog {
         id: variantDialog
         property var variant
-        title: i18n("Editing variant «%1»", variant ? variant.name : "N/A")
+        title: KI18n.i18n("Editing variant «%1»", variant ? variant.name : "N/A")
         contentItem: ConfigItemForm {
             configItem: variantDialog.variant
-            nameInfo: i18n("ID of the variant in the layout's symbols file. Required.")
-            descriptionInfo: i18n("Human-readable variant name.")
-            shortDescriptionInfo: i18n("Usually an ISO 639 Set 1 language code.")
+            nameInfo: KI18n.i18n("ID of the variant in the layout's symbols file. Required.")
+            descriptionInfo: KI18n.i18n("Human-readable variant name.")
+            shortDescriptionInfo: KI18n.i18n("Usually an ISO 639 Set 1 language code.")
         }
         padding: Kirigami.Units.largeSpacing
         customFooterActions: [
             Kirigami.Action {
-                text: i18n("Delete")
+                text: KI18n.i18n("Delete")
                 icon.source: "edit-delete"
                 onTriggered: deletePrompt.open()
             }
         ]
         Kirigami.PromptDialog {
             id: deletePrompt
-            title: i18n("Delete variant?")
-            subtitle: i18n("Do you want to delete this variant from the list?")
+            title: KI18n.i18n("Delete variant?")
+            subtitle: KI18n.i18n("Do you want to delete this variant from the list?")
             standardButtons: Kirigami.Dialog.Yes | Kirigami.Dialog.No
             onAccepted: {
                 page.layout.variantList.remove(variantDialog.variant);
@@ -62,9 +63,9 @@ Kirigami.ScrollablePage {
             Layout.fillWidth: true
             Layout.preferredWidth: 1
             Layout.alignment: Qt.AlignTop
-            nameInfo: i18n("Name of the corresponding symbols file. Required.")
-            descriptionInfo: i18n("Human-readable layout name.")
-            shortDescriptionInfo: i18n("Usually an ISO 639 Set 1 language code.")
+            nameInfo: KI18n.i18n("Name of the corresponding symbols file. Required.")
+            descriptionInfo: KI18n.i18n("Human-readable layout name.")
+            shortDescriptionInfo: KI18n.i18n("Usually an ISO 639 Set 1 language code.")
         }
         Kirigami.Card {
             Layout.alignment: Qt.AlignTop
@@ -75,7 +76,7 @@ Kirigami.ScrollablePage {
                 Kirigami.Heading {
                     topPadding: Kirigami.Units.largeSpacing
                     leftPadding: Kirigami.Units.largeSpacing
-                    text: i18n("Variant List")
+                    text: KI18n.i18n("Variant List")
                 }
                 Kirigami.Separator {
                     Layout.fillWidth: true
@@ -111,7 +112,7 @@ Kirigami.ScrollablePage {
                 Kirigami.PlaceholderMessage {
                     Layout.minimumHeight: Kirigami.Units.gridUnit * 2.25
                     visible: variantsList.count == 0
-                    text: i18n("Nothing here")
+                    text: KI18n.i18n("Nothing here")
                 }
                 Item {
                     Layout.fillHeight: true
@@ -123,14 +124,14 @@ Kirigami.ScrollablePage {
                 }
                 Kirigami.ActionTextField {
                     id: field
-                    placeholderText: i18n("Variant name")
+                    placeholderText: KI18n.i18n("Variant name")
                     Layout.fillWidth: true
                     Layout.leftMargin: Kirigami.Units.smallSpacing
                     Layout.rightMargin: Kirigami.Units.smallSpacing
                     Layout.bottomMargin: Kirigami.Units.smallSpacing
                     rightActions: Kirigami.Action {
                         icon.name: "document-send"
-                        text: i18n("Add variant")
+                        text: KI18n.i18n("Add variant")
                         tooltip: text
                         onTriggered: field.addVariant()
                     }

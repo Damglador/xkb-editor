@@ -5,35 +5,36 @@ import QtQuick.Controls as Controls
 import Qt.labs.platform as Platform
 
 import org.kde.kirigami as Kirigami
+import org.kde.ki18n
 
 import xkbeditor
 
 Kirigami.Page {
     id: page
-    title: i18n("Layout editor")
+    title: KI18n.i18n("Layout editor")
     required property var file
     // globalToolBarStyle: Kirigami.ApplicationHeaderStyle.None
     padding: 0
     actions: [
         Kirigami.Action {
-            text: i18n("File")
+            text: KI18n.i18n("File")
             icon.source: "text-plain"
 
             Kirigami.Action {
-                text: i18n("New")
+                text: KI18n.i18n("New")
                 displayHint: Kirigami.DisplayHint.IconOnly
                 icon.name: "document-new"
                 onTriggered: window.destructive(() => Bridge.file.clear())
             }
             Kirigami.Action {
-                text: i18n("Open...")
+                text: KI18n.i18n("Open...")
                 displayHint: Kirigami.DisplayHint.IconOnly
                 icon.name: "document-open"
                 onTriggered: window.destructive(() => openDialog.open())
                 shortcut: StandardKey.Open
             }
             Kirigami.Action {
-                text: i18n("Save")
+                text: KI18n.i18n("Save")
                 displayHint: Kirigami.DisplayHint.IconOnly
                 icon.name: "document-save"
                 onTriggered: {
@@ -46,36 +47,36 @@ Kirigami.Page {
                 shortcut: StandardKey.Save
             }
             Kirigami.Action {
-                text: i18n("Save As...")
+                text: KI18n.i18n("Save As...")
                 displayHint: Kirigami.DisplayHint.IconOnly
                 icon.name: "document-save-as"
                 onTriggered: saveDialog.open()
                 shortcut: StandardKey.SaveAs
             }
             Kirigami.Action {
-                text: i18n("Open source file")
+                text: KI18n.i18n("Open source file")
                 icon.source: "text-plain"
                 onTriggered: Qt.openUrlExternally("file://" + Bridge.file.path)
             }
             Kirigami.Action {
-                text: i18n("Open source file directory")
+                text: KI18n.i18n("Open source file directory")
                 icon.source: "directory"
                 onTriggered: Qt.openUrlExternally("file://" + Bridge.file.path.substring(0, Bridge.file.path.lastIndexOf('/')))
             }
         },
         Kirigami.Action {
-            text: i18n("View")
+            text: KI18n.i18n("View")
             icon.source: "quickview"
 
             Kirigami.Action {
-                text: i18n("Show legends")
+                text: KI18n.i18n("Show legends")
                 icon.source: "input-keyboard"
                 checkable: true
                 checked: ViewSettings.showLegends
                 onToggled: ViewSettings.showLegends = checked
             }
             Kirigami.Action {
-                text: i18n("Show fallback characters")
+                text: KI18n.i18n("Show fallback characters")
                 icon.source: "character-set"
                 checkable: true
                 checked: ViewSettings.showFallbacks
@@ -83,32 +84,32 @@ Kirigami.Page {
             }
         },
         Kirigami.Action {
-            text: i18n("Preview output file")
+            text: KI18n.i18n("Preview output file")
             icon.source: "format-text-code"
             onTriggered: previewDialog.open()
         },
         Kirigami.Action {
-            text: i18n("Import variants...")
+            text: KI18n.i18n("Import variants...")
             icon.source: "document-import"
             onTriggered: importFileDialog.open()
         },
         Kirigami.Action {
-            text: i18n("Help")
+            text: KI18n.i18n("Help")
             icon.source: "help-info"
             displayHint: Kirigami.DisplayHint.IconOnly
 
             Kirigami.Action {
-                text: i18n("Unicode table")
+                text: KI18n.i18n("Unicode table")
                 icon.name: "open-link-symbolic"
                 onTriggered: Qt.openUrlExternally("https://symbl.cc/en/unicode-table/")
             }
             Kirigami.Action {
-                text: i18n("Xkb documentation")
+                text: KI18n.i18n("Xkb documentation")
                 icon.name: "open-link-symbolic"
                 onTriggered: Qt.openUrlExternally("https://xkbcommon.org/doc/current/keymap-text-format-v1-v2.html#the-xkb_symbols-section")
             }
             Kirigami.Action {
-                text: i18n("Keysym table")
+                text: KI18n.i18n("Keysym table")
                 icon.name: "table"
                 onTriggered: keysymTable.show()
             }
@@ -126,7 +127,7 @@ Kirigami.Page {
     }
     Platform.FileDialog {
         id: openDialog
-        title: i18n("Open xkb layout")
+        title: KI18n.i18n("Open xkb layout")
         fileMode: FileDialog.OpenFile
 
         onAccepted: Bridge.file.load(file)
@@ -134,7 +135,7 @@ Kirigami.Page {
     }
     Platform.FileDialog {
         id: saveDialog
-        title: i18n("Save xkb layout")
+        title: KI18n.i18n("Save xkb layout")
         fileMode: FileDialog.SaveFile
 
         onAccepted: {
@@ -148,7 +149,7 @@ Kirigami.Page {
     }
     Platform.FileDialog {
         id: importFileDialog
-        title: i18n("Import variants from xkb layout")
+        title: KI18n.i18n("Import variants from xkb layout")
         fileMode: FileDialog.OpenFile
 
         onAccepted: importDialogLoader.load(file)

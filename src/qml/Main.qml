@@ -6,6 +6,7 @@ import QtQuick
 import QtQuick.Layouts
 
 import org.kde.kirigami as Kirigami
+import org.kde.ki18n
 
 import xkbeditor
 
@@ -92,11 +93,11 @@ Kirigami.ApplicationWindow {
                     color = Kirigami.Theme.textColor;
                 }
                 function setError(str) {
-                    setStatus(i18n("Error:") + " " + str);
+                    setStatus(KI18n.i18n("Error:") + " " + str);
                     color = Kirigami.Theme.negativeTextColor;
                 }
                 function setWarning(str) {
-                    setStatus(i18n("Warning:") + " " + str);
+                    setStatus(KI18n.i18n("Warning:") + " " + str);
                     color = Kirigami.Theme.neutralBackgroundColor;
                 }
             }
@@ -124,7 +125,7 @@ Kirigami.ApplicationWindow {
             }
             return result;
         }
-        Bridge.error(i18n("Please use «Save As...»"));
+        Bridge.error(KI18n.i18n("Please use «Save As...»"));
         return false;
     }
     function destructive(callback) {
@@ -138,8 +139,8 @@ Kirigami.ApplicationWindow {
         property var postAction
         modal: true
         iconName: "dialog-warning"
-        title: i18n("Unsaved changes")
-        subtitle: i18n("Do you want to save them?")
+        title: KI18n.i18n("Unsaved changes")
+        subtitle: KI18n.i18n("Do you want to save them?")
         standardButtons: Kirigami.Dialog.Save | Kirigami.Dialog.Discard
         onAccepted: {
             close();

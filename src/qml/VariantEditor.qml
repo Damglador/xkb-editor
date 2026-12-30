@@ -5,6 +5,7 @@ import QtQuick.Controls as Controls
 import org.kde.kirigami as Kirigami
 
 import xkbeditor
+import org.kde.ki18n
 
 Item {
     id: root
@@ -18,7 +19,7 @@ Item {
         RowLayout {
             Layout.fillWidth: true
             Controls.Label {
-                text: i18n("Flags:")
+                text: KI18n.i18n("Flags:")
             }
             FlagsChips {
                 Layout.fillWidth: true
@@ -27,7 +28,7 @@ Item {
         RowLayout {
             Layout.fillWidth: true
             Controls.Label {
-                text: i18n("Includes:")
+                text: KI18n.i18n("Includes:")
             }
             IncludesChips {
                 enabled: !preview.checked
@@ -36,7 +37,7 @@ Item {
         }
         RowLayout {
             Controls.Label {
-                text: i18n("Variant:")
+                text: KI18n.i18n("Variant:")
             }
             Controls.ComboBox {
                 id: variantComboBox
@@ -52,7 +53,7 @@ Item {
                 }
             }
             Controls.Label {
-                text: i18n("Name:")
+                text: KI18n.i18n("Name:")
             }
             Controls.TextField {
                 enabled: root.variant
@@ -64,7 +65,7 @@ Item {
             }
             Controls.ToolButton {
                 id: preview
-                text: i18n("Preview")
+                text: KI18n.i18n("Preview")
                 enabled: root.variant
                 icon.name: "preview"
                 checkable: true
@@ -97,8 +98,8 @@ Item {
                     visible: !root.variant
                     closePolicy: Controls.Popup.NoAutoClose
                     Kirigami.PlaceholderMessage {
-                        text: i18n("No variant to edit")
-                        explanation: i18n("Open a file or add a variant in the sidebar.")
+                        text: KI18n.i18n("No variant to edit")
+                        explanation: KI18n.i18n("Open a file or add a variant in the sidebar.")
                     }
                 }
             }
@@ -118,7 +119,7 @@ Item {
 
             Controls.Label {
                 parent: levelSelector
-                text: i18n("Level:")
+                text: KI18n.i18n("Level:")
                 padding: Kirigami.Units.smallSpacing
                 anchors.right: parent.left
             }
@@ -129,7 +130,7 @@ Item {
                 position: Controls.TabBar.Footer
 
                 Repeater {
-                    model: [i18n("Default"), i18n("Shift"), i18n("L3M"), i18n("L3M + Shift")]
+                    model: [KI18n.i18n("Default"), KI18n.i18n("Shift"), KI18n.i18n("L3M"), KI18n.i18n("L3M + Shift")]
                     delegate: Controls.TabButton {
                         required property var modelData
                         required property var index
@@ -164,7 +165,7 @@ Item {
         //         Controls.Label {
         //             text: "L3M:"
         //             topPadding: Kirigami.Units.smallSpacing
-        //             Controls.ToolTip.text: i18n("Level 3 modifiers")
+        //             Controls.ToolTip.text: KI18n.i18n("Level 3 modifiers")
         //             Controls.ToolTip.visible: hh3.hovered
         //             HoverHandler {
         //                 id: hh3
@@ -186,9 +187,9 @@ Item {
         //         Layout.fillWidth: true
         //         spacing: Kirigami.Units.mediumSpacing
         //         Controls.Label {
-        //             text: i18n("L5M:")
+        //             text: KI18n.i18n("L5M:")
         //             topPadding: Kirigami.Units.smallSpacing
-        //             Controls.ToolTip.text: i18n("Level 5 modifiers")
+        //             Controls.ToolTip.text: KI18n.i18n("Level 5 modifiers")
         //             Controls.ToolTip.visible: hh5.hovered
         //             HoverHandler {
         //                 id: hh5

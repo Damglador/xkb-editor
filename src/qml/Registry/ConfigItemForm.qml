@@ -5,6 +5,7 @@ import QtQuick.Controls as Controls
 import QtQuick.Layouts
 
 import org.kde.kirigami as Kirigami
+import org.kde.ki18n
 
 Kirigami.FormLayout {
     id: form
@@ -13,7 +14,7 @@ Kirigami.FormLayout {
     property string descriptionInfo
     property string shortDescriptionInfo
     RowLayout {
-        Kirigami.FormData.label: i18n("Name")
+        Kirigami.FormData.label: KI18n.i18n("Name")
         Controls.TextField {
             text: form.configItem ? form.configItem.name : ""
             onTextEdited: form.configItem.name = text
@@ -24,7 +25,7 @@ Kirigami.FormLayout {
         }
     }
     RowLayout {
-        Kirigami.FormData.label: i18n("Description")
+        Kirigami.FormData.label: KI18n.i18n("Description")
         Controls.TextField {
             text: form.configItem ? form.configItem.description : ""
             onTextEdited: form.configItem.description = text
@@ -35,7 +36,7 @@ Kirigami.FormLayout {
         }
     }
     RowLayout {
-        Kirigami.FormData.label: i18n("Short Description")
+        Kirigami.FormData.label: KI18n.i18n("Short Description")
         Controls.TextField {
             text: form.configItem ? form.configItem.shortDescription : ""
             onTextEdited: form.configItem.shortDescription = text
@@ -46,7 +47,7 @@ Kirigami.FormLayout {
         }
     }
     Flow {
-        Kirigami.FormData.label: i18n("Country List")
+        Kirigami.FormData.label: KI18n.i18n("Country List")
         clip: true
         Layout.fillWidth: true
         Layout.fillHeight: true
@@ -62,7 +63,7 @@ Kirigami.FormLayout {
         }
     }
     Flow {
-        Kirigami.FormData.label: i18n("Language List")
+        Kirigami.FormData.label: KI18n.i18n("Language List")
         clip: true
         Layout.fillWidth: true
         Layout.fillHeight: true

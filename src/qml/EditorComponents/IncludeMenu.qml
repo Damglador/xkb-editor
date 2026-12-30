@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import QtQuick.Controls as Controls
 
 import org.kde.kirigami as Kirigami
+import org.kde.ki18n
 
 Controls.Menu {
     id: menu
@@ -38,7 +39,7 @@ Controls.Menu {
         RowLayout {
             Controls.TextField {
                 id: pathField
-                placeholderText: i18n("Path")
+                placeholderText: KI18n.i18n("Path")
                 implicitWidth: Kirigami.Units.gridUnit * 4
                 text: menu.include ? menu.include.path : ""
                 onAccepted: menu.action()
@@ -46,7 +47,7 @@ Controls.Menu {
             }
             Controls.TextField {
                 id: variantField
-                placeholderText: i18n("Variant")
+                placeholderText: KI18n.i18n("Variant")
                 implicitWidth: Kirigami.Units.gridUnit * 4
                 text: (menu.include && menu.include.variant) ? menu.include.variant : ""
                 onAccepted: menu.action()
@@ -57,7 +58,7 @@ Controls.Menu {
             visible: menu.type == IncludeMenu.Type.Edit
             Layout.fillWidth: true
             icon.name: "dialog-ok"
-            text: i18n("Confirm")
+            text: KI18n.i18n("Confirm")
             onClicked: menu.action()
         }
         Controls.Button {
@@ -65,7 +66,7 @@ Controls.Menu {
             visible: menu.type == IncludeMenu.Type.Add
             Layout.fillWidth: true
             icon.name: "add"
-            text: i18n("Add include")
+            text: KI18n.i18n("Add include")
             onClicked: menu.action()
         }
     }
