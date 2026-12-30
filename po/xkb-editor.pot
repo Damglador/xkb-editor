@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xkb-editor\n"
 "Report-Msgid-Bugs-To: https://github.com/Damglador/xkb-editor/issues\n"
-"POT-Creation-Date: 2026-12-08 11:34+0100\n"
+"POT-Creation-Date: 2026-12-30 18:12+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,302 +17,430 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/qml/EditorComponents/FlagsChips.qml:24
+#: src/qml/ChipsList.qml:32 src/qml/EditorComponents/FlagsChips.qml:25
 #, kde-format
 msgid "Add flag"
 msgstr ""
 
-#: src/qml/EditorComponents/IncludeMenu.qml:41
+#: src/qml/EditorComponents/IncludeMenu.qml:42
 #, kde-format
 msgid "Path"
 msgstr ""
 
-#: src/qml/EditorComponents/IncludeMenu.qml:49
+#: src/qml/EditorComponents/IncludeMenu.qml:50
 #, kde-format
 msgid "Variant"
 msgstr ""
 
-#: src/qml/EditorComponents/IncludeMenu.qml:60
+#: src/qml/EditorComponents/IncludeMenu.qml:61
 #, kde-format
 msgid "Confirm"
 msgstr ""
 
-#: src/qml/EditorComponents/IncludeMenu.qml:68
-#: src/qml/EditorComponents/IncludesChips.qml:124
+#: src/qml/EditorComponents/IncludeMenu.qml:69
+#: src/qml/EditorComponents/IncludesChips.qml:125
 #, kde-format
 msgid "Add include"
 msgstr ""
 
-#: src/qml/EditorComponents/IncludesChips.qml:106
+#: src/qml/EditorComponents/IncludesChips.qml:107
 #, kde-format
 msgid "Copy file path"
 msgstr ""
 
-#: src/qml/EditorComponents/IncludesChips.qml:111
+#: src/qml/EditorComponents/IncludesChips.qml:112
 #, kde-format
 msgid "Copy include string"
 msgstr ""
 
-#: src/qml/ImportDialog.qml:14
+#: src/qml/EditorPage.qml:14 src/qml/Main.qml:40
 #, kde-format
-msgid "Import variants from %1"
+msgid "Layout editor"
 msgstr ""
 
-#: src/qml/ImportDialog.qml:23
-#, kde-format
-msgid "Imported %1"
-msgstr ""
-
-#: src/qml/KeysymTable.qml:19 src/qml/MenuBar.qml:119
-#, kde-format
-msgid "Keysym table"
-msgstr ""
-
-#: src/qml/KeysymTable.qml:107
-#, kde-format
-msgid "Copyright for keysymdef.h"
-msgstr ""
-
-#: src/qml/KeysymTable.qml:117
-#, kde-format
-msgid "About keysymdef.h"
-msgstr ""
-
-#: src/qml/Main.qml:113
-#, kde-format
-msgid "Error:"
-msgstr ""
-
-#: src/qml/Main.qml:117
-#, kde-format
-msgid "Warning:"
-msgstr ""
-
-#: src/qml/Main.qml:150
-#, kde-format
-msgid "Please use «Save As...»"
-msgstr ""
-
-#: src/qml/Main.qml:164
-#, kde-format
-msgid "Unsaved changes"
-msgstr ""
-
-#: src/qml/Main.qml:165
-#, kde-format
-msgid "Do you want to save them?"
-msgstr ""
-
-#: src/qml/Main.qml:183
-#, kde-format
-msgid "Open xkb layout"
-msgstr ""
-
-#: src/qml/Main.qml:191
-#, kde-format
-msgid "Save xkb layout"
-msgstr ""
-
-#: src/qml/Main.qml:205
-#, kde-format
-msgid "Import variants from xkb layout"
-msgstr ""
-
-#: src/qml/MenuBar.qml:10
+#: src/qml/EditorPage.qml:20
 #, kde-format
 msgid "File"
 msgstr ""
 
-#: src/qml/MenuBar.qml:12
+#: src/qml/EditorPage.qml:24
 #, kde-format
 msgid "New"
 msgstr ""
 
-#: src/qml/MenuBar.qml:17
+#: src/qml/EditorPage.qml:30
 #, kde-format
 msgid "Open..."
 msgstr ""
 
-#: src/qml/MenuBar.qml:23
+#: src/qml/EditorPage.qml:37
 #, kde-format
 msgid "Save"
 msgstr ""
 
-#: src/qml/MenuBar.qml:35
+#: src/qml/EditorPage.qml:50
 #, kde-format
 msgid "Save As..."
 msgstr ""
 
-#: src/qml/MenuBar.qml:42
+#: src/qml/EditorPage.qml:60
 #, kde-format
-msgid "Edit"
+msgid "Open in a text editor"
 msgstr ""
 
-#: src/qml/MenuBar.qml:44
+#: src/qml/EditorPage.qml:65
 #, kde-format
-msgid "Undo"
+msgid "Open source directory"
 msgstr ""
 
-#: src/qml/MenuBar.qml:51
-#, kde-format
-msgid "Redo"
-msgstr ""
-
-#: src/qml/MenuBar.qml:58
-#, kde-format
-msgid "Import variants..."
-msgstr ""
-
-#: src/qml/MenuBar.qml:64
-#, kde-format
-msgid "View"
-msgstr ""
-
-#: src/qml/MenuBar.qml:66
-#, kde-format
-msgid "Show legends"
-msgstr ""
-
-#: src/qml/MenuBar.qml:73
-#, kde-format
-msgid "Show fallback characters"
-msgstr ""
-
-#: src/qml/MenuBar.qml:80
-#, kde-format
-msgid "Variants sidebar"
-msgstr ""
-
-#: src/qml/MenuBar.qml:87
+#: src/qml/EditorPage.qml:71
 #, kde-format
 msgid "Preview output file"
 msgstr ""
 
-#: src/qml/MenuBar.qml:96
+#: src/qml/EditorPage.qml:76
 #, kde-format
-msgid "Open source file"
+msgid "Import variants..."
 msgstr ""
 
-#: src/qml/MenuBar.qml:101
+#: src/qml/EditorPage.qml:84
 #, kde-format
-msgid "Open source file directory"
+msgid "Show legends"
 msgstr ""
 
-#: src/qml/MenuBar.qml:107
+#: src/qml/EditorPage.qml:92
 #, kde-format
-msgid "Help"
+msgid "Show fallback characters"
 msgstr ""
 
-#: src/qml/MenuBar.qml:109
+#: src/qml/EditorPage.qml:104
 #, kde-format
 msgid "Unicode table"
 msgstr ""
 
-#: src/qml/MenuBar.qml:114
+#: src/qml/EditorPage.qml:110
 #, kde-format
 msgid "Xkb documentation"
 msgstr ""
 
-#: src/qml/MenuBar.qml:124
+#: src/qml/EditorPage.qml:116 src/qml/KeysymTable.qml:20
+#, kde-format
+msgid "Keysym table"
+msgstr ""
+
+#: src/qml/EditorPage.qml:134
+#, kde-format
+msgid "Open xkb layout"
+msgstr ""
+
+#: src/qml/EditorPage.qml:142
+#, kde-format
+msgid "Save xkb layout"
+msgstr ""
+
+#: src/qml/EditorPage.qml:156
+#, kde-format
+msgid "Import variants from xkb layout"
+msgstr ""
+
+#: src/qml/ImportDialog.qml:15
+#, kde-format
+msgid "Import variants from %1"
+msgstr ""
+
+#: src/qml/ImportDialog.qml:24
+#, kde-format
+msgid "Imported %1"
+msgstr ""
+
+#: src/qml/KeysymTable.qml:108
+#, kde-format
+msgid "Copyright for keysymdef.h"
+msgstr ""
+
+#: src/qml/KeysymTable.qml:118
+#, kde-format
+msgid "About keysymdef.h"
+msgstr ""
+
+#: src/qml/Main.qml:62 src/qml/Registry/RegistryPage.qml:12
+#, kde-format
+msgid "Registry editor"
+msgstr ""
+
+#: src/qml/Main.qml:156
+#, kde-format
+msgid "Error:"
+msgstr ""
+
+#: src/qml/Main.qml:160
+#, kde-format
+msgid "Warning:"
+msgstr ""
+
+#: src/qml/Main.qml:188
+#, kde-format
+msgid "Please use «Save As...»"
+msgstr ""
+
+#: src/qml/Main.qml:202
+#, kde-format
+msgid "Unsaved changes"
+msgstr ""
+
+#: src/qml/Main.qml:203
+#, kde-format
+msgid "Do you want to save them?"
+msgstr ""
+
+#: src/qml/MenuBar.qml:11
+#, kde-format
+msgid "Edit"
+msgstr ""
+
+#: src/qml/MenuBar.qml:13
+#, kde-format
+msgid "Undo"
+msgstr ""
+
+#: src/qml/MenuBar.qml:20
+#, kde-format
+msgid "Redo"
+msgstr ""
+
+#: src/qml/MenuBar.qml:28
+#, kde-format
+msgid "View"
+msgstr ""
+
+#: src/qml/MenuBar.qml:30
+#, kde-format
+msgid "Variants sidebar"
+msgstr ""
+
+#: src/qml/MenuBar.qml:38
+#, kde-format
+msgid "Help"
+msgstr ""
+
+#: src/qml/MenuBar.qml:40
 #, kde-format
 msgid "About"
 msgstr ""
 
-#: src/qml/VariantEditor.qml:21
+#: src/qml/Registry/ConfigItemForm.qml:17
+#, kde-format
+msgid "Name"
+msgstr ""
+
+#: src/qml/Registry/ConfigItemForm.qml:28
+#, kde-format
+msgid "Description"
+msgstr ""
+
+#: src/qml/Registry/ConfigItemForm.qml:39
+#, kde-format
+msgid "Short Description"
+msgstr ""
+
+#: src/qml/Registry/ConfigItemForm.qml:50
+#, kde-format
+msgid "Country List"
+msgstr ""
+
+#: src/qml/Registry/ConfigItemForm.qml:66
+#, kde-format
+msgid "Language List"
+msgstr ""
+
+#: src/qml/Registry/EntryEditor.qml:19
+#, kde-format
+msgid "No layout entry to edit"
+msgstr ""
+
+#: src/qml/Registry/EntryEditor.qml:20
+#, kde-format
+msgid "Open a file or add a layout in the sidebar."
+msgstr ""
+
+#: src/qml/Registry/EntryEditor.qml:26
+#, kde-format
+msgid "Editing variant «%1»"
+msgstr ""
+
+#: src/qml/Registry/EntryEditor.qml:29
+#, kde-format
+msgid "ID of the variant in the layout's symbols file. Required."
+msgstr ""
+
+#: src/qml/Registry/EntryEditor.qml:30
+#, kde-format
+msgid "Human-readable variant name."
+msgstr ""
+
+#: src/qml/Registry/EntryEditor.qml:31 src/qml/Registry/EntryEditor.qml:68
+#, kde-format
+msgid "Usually an ISO 639 Set 1 language code."
+msgstr ""
+
+#: src/qml/Registry/EntryEditor.qml:36 src/qml/Registry/LayoutList.qml:118
+#: src/qml/VariantsList.qml:160
+#, kde-format
+msgid "Delete"
+msgstr ""
+
+#: src/qml/Registry/EntryEditor.qml:43
+#, kde-format
+msgid "Delete variant?"
+msgstr ""
+
+#: src/qml/Registry/EntryEditor.qml:44
+#, kde-format
+msgid "Do you want to delete this variant from the list?"
+msgstr ""
+
+#: src/qml/Registry/EntryEditor.qml:66
+#, kde-format
+msgid "Name of the corresponding symbols file. Required."
+msgstr ""
+
+#: src/qml/Registry/EntryEditor.qml:67
+#, kde-format
+msgid "Human-readable layout name."
+msgstr ""
+
+#: src/qml/Registry/EntryEditor.qml:79
+#, kde-format
+msgid "Variant List"
+msgstr ""
+
+#: src/qml/Registry/EntryEditor.qml:115
+#, kde-format
+msgid "Nothing here"
+msgstr ""
+
+#: src/qml/Registry/EntryEditor.qml:127
+#, kde-format
+msgid "Variant name"
+msgstr ""
+
+#: src/qml/Registry/EntryEditor.qml:134 src/qml/VariantsList.qml:227
+#, kde-format
+msgid "Add variant"
+msgstr ""
+
+#: src/qml/Registry/LayoutList.qml:28
+#, kde-format
+msgid "Layouts"
+msgstr ""
+
+#: src/qml/Registry/LayoutList.qml:36
+#, kde-format
+msgid ""
+"Duplicate layouts: %1\n"
+"Multiple layouts with the same name will overwrite each other."
+msgstr ""
+
+#: src/qml/Registry/LayoutList.qml:151
+#, kde-format
+msgid "Layout name"
+msgstr ""
+
+#: src/qml/Registry/LayoutList.qml:158
+#, kde-format
+msgid "Add layout"
+msgstr ""
+
+#: src/qml/VariantEditor.qml:22
 #, kde-format
 msgid "Flags:"
 msgstr ""
 
-#: src/qml/VariantEditor.qml:30
+#: src/qml/VariantEditor.qml:31
 #, kde-format
 msgid "Includes:"
 msgstr ""
 
-#: src/qml/VariantEditor.qml:39
+#: src/qml/VariantEditor.qml:40
 #, kde-format
 msgid "Variant:"
 msgstr ""
 
-#: src/qml/VariantEditor.qml:55
+#: src/qml/VariantEditor.qml:56
 #, kde-format
 msgid "Name:"
 msgstr ""
 
-#: src/qml/VariantEditor.qml:67
+#: src/qml/VariantEditor.qml:68
 #, kde-format
 msgid "Preview"
 msgstr ""
 
-#: src/qml/VariantEditor.qml:100
+#: src/qml/VariantEditor.qml:101
 #, kde-format
 msgid "No variant to edit"
 msgstr ""
 
-#: src/qml/VariantEditor.qml:101
+#: src/qml/VariantEditor.qml:102
 #, kde-format
 msgid "Open a file or add a variant in the sidebar."
 msgstr ""
 
-#: src/qml/VariantEditor.qml:121
+#: src/qml/VariantEditor.qml:122
 #, kde-format
 msgid "Level:"
 msgstr ""
 
-#: src/qml/VariantEditor.qml:132
+#: src/qml/VariantEditor.qml:133
 #, kde-format
 msgid "Default"
 msgstr ""
 
-#: src/qml/VariantEditor.qml:132
+#: src/qml/VariantEditor.qml:133
 #, kde-format
 msgid "Shift"
 msgstr ""
 
-#: src/qml/VariantEditor.qml:132
+#: src/qml/VariantEditor.qml:133
 #, kde-format
 msgid "L3M"
 msgstr ""
 
-#: src/qml/VariantEditor.qml:132
+#: src/qml/VariantEditor.qml:133
 #, kde-format
 msgid "L3M + Shift"
 msgstr ""
 
-#: src/qml/VariantsList.qml:26
+#: src/qml/VariantsList.qml:27
 #, kde-format
 msgid "Variants"
 msgstr ""
 
-#: src/qml/VariantsList.qml:34
+#: src/qml/VariantsList.qml:35
 #, kde-format
 msgid ""
 "Duplicate variants: %1\n"
 "Multiple variants with the same id will overwrite each other."
 msgstr ""
 
-#: src/qml/VariantsList.qml:70
+#: src/qml/VariantsList.qml:71
 #, kde-format
 msgid "Reload from opened file"
 msgstr ""
 
-#: src/qml/VariantsList.qml:70
+#: src/qml/VariantsList.qml:71
 #, kde-format
 msgid "No file path to load from"
 msgstr ""
 
-#: src/qml/VariantsList.qml:148
+#: src/qml/VariantsList.qml:149
 #, kde-format
 msgid "Rename"
 msgstr ""
 
-#: src/qml/VariantsList.qml:159
+#: src/qml/VariantsList.qml:220
 #, kde-format
-msgid "Delete"
-msgstr ""
-
-#: src/qml/VariantsList.qml:219
-#, kde-format
-msgid "Add variant"
+msgid "Variant ID"
 msgstr ""
 
 #: src/SymbolsFile.cpp:34
@@ -341,6 +469,7 @@ msgid "Add %1"
 msgstr ""
 
 #: src/UndoCommands.h:57 src/UndoCommands.h:87 src/UndoCommands.h:120
+#: src/UndoCommands.h:241 src/UndoCommands.h:255
 #, kde-format
 msgid "Remove %1"
 msgstr ""
