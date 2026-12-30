@@ -4,6 +4,7 @@ import QtCore
 import QtCore as QtCore
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Controls as Controls
 
 import org.kde.kirigami as Kirigami
 import org.kde.ki18n
@@ -27,20 +28,79 @@ Kirigami.ApplicationWindow {
         property alias height: window.height
     }
 
-    pageStack.initialPage: editorPage
+    pageStack.initialPage: Kirigami.Page {
+        RowLayout {
+            uniformCellSizes: true
+            spacing: Kirigami.Units.largeSpacing
+            anchors.centerIn: parent
+            Item {
+                Layout.fillWidth: true
+            }
+            ColumnLayout {
+                property string text: KI18n.i18n("Layout editor")
+                Controls.Button {
+                    text: parent.text
+                    display: Controls.Button.IconOnly
+                    icon.source: "input-keyboard-symbolic"
+                    icon.height: Kirigami.Units.iconSizes.large * 2
+                    icon.width: Kirigami.Units.iconSizes.large * 2
+                    implicitHeight: Kirigami.Units.gridUnit * 10
+                    implicitWidth: implicitHeight
+                    onClicked: {
+                        window.pageStack.layers.push(layoutEditorPage);
+                    }
+                }
+                Kirigami.Heading {
+                    text: parent.text
+                    Layout.alignment: Qt.AlignHCenter
+                }
+            }
+            Item {
+                Layout.fillWidth: true
+            }
+            ColumnLayout {
+                property string text: KI18n.i18n("Registry editor")
+                Controls.Button {
+                    text: parent.text
+                    display: Controls.Button.IconOnly
+                    icon.source: "view-list-details-symbolic"
+                    icon.height: Kirigami.Units.iconSizes.large * 2
+                    icon.width: Kirigami.Units.iconSizes.large * 2
+                    implicitHeight: Kirigami.Units.gridUnit * 10
+                    implicitWidth: implicitHeight
+                    onClicked: {
+                        window.pageStack.layers.push(registryEditorPage);
+                    }
+                }
+                Kirigami.Heading {
+                    text: parent.text
+                    Layout.alignment: Qt.AlignHCenter
+                }
+            }
+            Item {
+                Layout.fillWidth: true
+            }
+        }
+    }
 
     menuBar: MenuBar {}
 
-    EditorPage {
-        id: editorPage
-        Component.onCompleted: Bridge.loadTestVariant()
-        file: Bridge.file
+    Component {
+        id: registryEditorPage
+        RegistryPage {}
     }
+
+    Component {
+        id: layoutEditorPage
+        EditorPage {
+            file: Bridge.file
+        }
+    }
+
+    Component.onCompleted: Bridge.loadTestVariant()
 
     UndoStack {
         id: undoStack
-    }
-
     }
 
     Connections {
