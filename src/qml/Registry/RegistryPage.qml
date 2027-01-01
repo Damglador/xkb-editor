@@ -12,6 +12,14 @@ Kirigami.Page {
     title: KI18n.i18n("Registry editor")
     padding: 0
 
+    actions: [
+        Kirigami.Action {
+            text: i18n("Save")
+            icon.source: "document-save"
+            onTriggered: Bridge.registry.write(Bridge.registry.path)
+        }
+    ]
+
     Controls.SplitView {
         anchors.fill: parent
         LayoutList {

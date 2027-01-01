@@ -16,16 +16,29 @@ namespace XkbRegistry {
 
 class RegistryFile : public QObject {
     Q_OBJECT
+    QString m_path;
     QDomDocument m_doc;
     LayoutList m_layoutList;
+    Q_PROPERTY(QString path READ path WRITE setPath NOTIFY pathChanged)
     Q_PROPERTY(LayoutList* layoutList READ layoutList CONSTANT)
 
 public:
     RegistryFile(QObject* parent = nullptr) : QObject(parent) {}
 
-    void load(const QString& filePath) {
+    QString path() const {
+        return m_path;
+    }
+
+    void setPath(const QString& value) {
+        if (m_path != value) {
+            m_path = value;
+            Q_EMIT pathChanged();
+        }
+    }
+
+    Q_INVOKABLE void load(const QString& filePath) {
         QFile file(filePath);
-        if (!file.open(QFile::ReadOnly)) {
+        if (!file.open(QFile::ReadOnly | QFile::Text)) {
             return;
         }
         if (!m_doc.setContent(&file)) {
@@ -43,9 +56,23 @@ public:
             docElement.appendChild(layoutListElement);
         }
         m_layoutList.load(layoutListElement);
+        setPath(filePath);
+    }
+
+    Q_INVOKABLE void write(const QString& filePath) {
+        QFile file(filePath);
+        if (!file.open(QFile::WriteOnly | QFile::Text)) {
+            return;
+        }
+        // https://runebook.dev/en/docs/qt/qdomnode/save
+        QTextStream out(&file);
+        m_doc.save(out, 4);
+        file.close();
     }
 
     LayoutList* layoutList() { return &m_layoutList; }
+Q_SIGNALS:
+    void pathChanged();
 };
 
 } // namespace XkbRegistry
