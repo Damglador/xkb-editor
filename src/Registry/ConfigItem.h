@@ -41,7 +41,11 @@ public:
             QDomElement newElement = doc.createElement(u"name"_s);
             QDomText newText = doc.createTextNode(value);
             newElement.appendChild(newText);
-            m_configItemElement.replaceChild(newElement, element);
+            if (!element.isNull()) {
+                m_configItemElement.replaceChild(newElement, element);
+            } else {
+                m_configItemElement.appendChild(newElement);
+            }
             Q_EMIT nameChanged();
         }
     }
@@ -54,7 +58,11 @@ public:
             QDomElement newElement = doc.createElement(u"description"_s);
             QDomText newText = doc.createTextNode(value);
             newElement.appendChild(newText);
-            m_configItemElement.replaceChild(newElement, element);
+            if (!element.isNull()) {
+                m_configItemElement.replaceChild(newElement, element);
+            } else {
+                m_configItemElement.appendChild(newElement);
+            }
             Q_EMIT descriptionChanged();
         }
     }
@@ -69,7 +77,11 @@ public:
             QDomElement newElement = doc.createElement(u"shortDescription"_s);
             QDomText newText = doc.createTextNode(value);
             newElement.appendChild(newText);
-            m_configItemElement.replaceChild(newElement, element);
+            if (!element.isNull()) {
+                m_configItemElement.replaceChild(newElement, element);
+            } else {
+                m_configItemElement.appendChild(newElement);
+            }
             Q_EMIT shortDescriptionChanged();
         }
     }
