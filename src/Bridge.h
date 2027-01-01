@@ -2,6 +2,7 @@
 
 #include <QObject>
 #include <QQmlEngine>
+#include <QStandardPaths>
 #include <QtLogging>
 #include <QtQmlIntegration>
 
@@ -39,8 +40,8 @@ public:
     Q_INVOKABLE QString getSymbolChar(QString symbol) { return xkb_getchar(symbol); }
     Q_INVOKABLE void loadTestVariant() {
         m_file.load(u"/usr/share/xkeyboard-config-2/symbols/us"_s);
-        m_registry.load(u"/usr/share/xkeyboard-config-2/rules/evdev.xml"_s);
-        // m_file.m_path = "/home/damglador/.config/xkb/symbols/test";
+        m_registry.load(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) +
+                        u"/xkb/rules/evdev.xml"_s);
     }
 
     Q_INVOKABLE void noGC(QObject* obj) {
