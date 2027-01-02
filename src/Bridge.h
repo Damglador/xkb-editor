@@ -31,6 +31,9 @@ public:
         connect(this, &Bridge::error, this, &Bridge::print);
         connect(&m_file, &SymbolsFile::error, this, &Bridge::error);
         connect(&m_file, &SymbolsFile::fileLoaded, this, &Bridge::fileChanged);
+        QString registryPath = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) +
+                        u"/xkb/rules/evdev.xml"_s;
+        m_registry.load(registryPath);
     }
     SymbolsFile* file() { return &m_file; }
     RegistryFile* registry() { return &m_registry; }
@@ -40,8 +43,6 @@ public:
     Q_INVOKABLE QString getSymbolChar(QString symbol) { return xkb_getchar(symbol); }
     Q_INVOKABLE void loadTestVariant() {
         m_file.load(u"/usr/share/xkeyboard-config-2/symbols/us"_s);
-        m_registry.load(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) +
-                        u"/xkb/rules/evdev.xml"_s);
     }
 
     Q_INVOKABLE void noGC(QObject* obj) {
