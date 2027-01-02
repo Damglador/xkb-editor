@@ -13,6 +13,8 @@ include(ECMAddTests)
 include(ECMFindQmlModule)
 include(ECMQmlModule)
 
+option(BUILD_TEST "Build the unit tests")
+
 find_package(Qt6 REQUIRED COMPONENTS
     Core
     Quick
@@ -35,7 +37,7 @@ ecm_find_qmlmodule(org.kde.kirigami REQUIRED)
 
 add_subdirectory(src)
 
-if(BUILD_TESTING)
+if(BUILD_TEST)
     add_subdirectory(tests)
 endif()
 

@@ -12,7 +12,7 @@ EXTOPTS = --c++ --kde \
 
 .PHONY: build
 build:
-	cmake -B build/
+	cmake -B build/ -DBUILD_TEST=OFF
 	cmake --build build/ --parallel
 
 .PHONY: pot
@@ -21,7 +21,7 @@ pot:
 
 .PHONY: test
 test:
-	cmake -B build/ -D BUILD_TESTING=YES
+	cmake -B build/ -DBUILD_TEST=ON
 	cmake --build build/ --parallel
 	build/bin/test-types-include
 	build/bin/test-types-variant
