@@ -1,8 +1,10 @@
 #pragma once
 
+#include <QDir>
 #include <QDomDocument>
 #include <QDomElement>
 #include <QFile>
+#include <QFileInfo>
 #include <QObject>
 #include <QString>
 #include <QStringList>
@@ -25,9 +27,7 @@ class RegistryFile : public QObject {
 public:
     RegistryFile(QObject* parent = nullptr) : QObject(parent) {}
 
-    QString path() const {
-        return m_path;
-    }
+    QString path() const { return m_path; }
 
     void setPath(const QString& value) {
         if (m_path != value) {
@@ -61,6 +61,10 @@ public:
 
     Q_INVOKABLE void write(const QString& filePath) {
         QFile file(filePath);
+        QFileInfo fileInfo(file);
+        if (fileInfo.dir().exists()) {
+            QDir().mkpath(fileInfo.dir().path());
+        }
         if (!file.open(QFile::WriteOnly | QFile::Text)) {
             return;
         }
