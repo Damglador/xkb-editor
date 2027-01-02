@@ -49,10 +49,10 @@ Kirigami.FormLayout {
     Flow {
         Kirigami.FormData.label: KI18n.i18n("Country List")
         clip: true
+        spacing: Kirigami.Units.smallSpacing
         Layout.fillWidth: true
         Layout.fillHeight: true
 
-        Kirigami.StyleHints.showFramedBackground: true
         Repeater {
             model: form.configItem ? form.configItem.countryList : []
             delegate: Kirigami.Chip {
@@ -65,10 +65,10 @@ Kirigami.FormLayout {
     Flow {
         Kirigami.FormData.label: KI18n.i18n("Language List")
         clip: true
+        spacing: Kirigami.Units.smallSpacing
         Layout.fillWidth: true
         Layout.fillHeight: true
 
-        Kirigami.StyleHints.showFramedBackground: true
         Repeater {
             model: form.configItem ? form.configItem.languageList : []
             delegate: Kirigami.Chip {
