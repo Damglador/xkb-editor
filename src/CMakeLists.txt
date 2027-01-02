@@ -51,6 +51,7 @@ ecm_target_qml_sources(xkb-editor
     qml/Registry/RegistryPage.qml
     qml/Registry/LayoutList.qml
     qml/Registry/ConfigItemForm.qml
+    qml/Registry/AddMenu.qml
 )
 
 set(QML_SETTINGS
