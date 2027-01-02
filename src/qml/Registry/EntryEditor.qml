@@ -13,6 +13,27 @@ Kirigami.ScrollablePage {
     id: page
     property var layout: Bridge.registry.layoutList.currentItem
 
+    function editVariant(variant) {
+        variantDialog.variant = variant;
+        variantDialog.open();
+    }
+
+    function destructive(name, action) {
+        destructiveDialog.name = name;
+        destructiveDialog.action = action;
+        destructiveDialog.open();
+    }
+
+    Kirigami.PromptDialog {
+        id: destructiveDialog
+        property string name
+        property var action
+        title: KI18n.i18n("Delete %1?", name)
+        subtitle: KI18n.i18n("Are you sure you want to delete %1. You CAN NOT undo actions here.", name)
+        onAccepted: action()
+        standardButtons: Kirigami.Dialog.Yes | Kirigami.Dialog.Cancel
+    }
+
     Kirigami.PlaceholderMessage {
         visible: !page.layout
         anchors.centerIn: parent
@@ -35,24 +56,12 @@ Kirigami.ScrollablePage {
             Kirigami.Action {
                 text: KI18n.i18n("Delete")
                 icon.source: "edit-delete"
-                onTriggered: deletePrompt.open()
+                onTriggered: page.destructive(variantDialog.variant.name, () => {
+                    page.layout.variantList.remove(variantDialog.variant);
+                    variantDialog.close();
+                })
             }
         ]
-        Kirigami.PromptDialog {
-            id: deletePrompt
-            title: KI18n.i18n("Delete variant?")
-            subtitle: KI18n.i18n("Do you want to delete this variant from the list?")
-            standardButtons: Kirigami.Dialog.Yes | Kirigami.Dialog.No
-            onAccepted: {
-                page.layout.variantList.remove(variantDialog.variant);
-                variantDialog.close();
-            }
-        }
-    }
-
-    function editVariant(variant) {
-        variantDialog.variant = variant;
-        variantDialog.open();
     }
 
     RowLayout {

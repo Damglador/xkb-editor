@@ -12,6 +12,22 @@ Kirigami.ScrollablePage {
     required property var layoutList
     property int currentIndex: 0
 
+    function destructive(name, action) {
+        destructiveDialog.name = name;
+        destructiveDialog.action = action;
+        destructiveDialog.open();
+    }
+
+    Kirigami.PromptDialog {
+        id: destructiveDialog
+        property string name
+        property var action
+        title: KI18n.i18n("Delete %1?", name)
+        subtitle: KI18n.i18n("Are you sure you want to delete %1. You CAN NOT undo actions here.", name)
+        onAccepted: action()
+        standardButtons: Kirigami.Dialog.Yes | Kirigami.Dialog.Cancel
+    }
+
     header: Kirigami.AbstractApplicationHeader {
         id: variantsHeader
 
@@ -120,7 +136,7 @@ Kirigami.ScrollablePage {
                         Controls.ToolTip.visible: hovered
                         Controls.ToolTip.delay: Kirigami.Units.toolTipDelay
 
-                        onClicked: page.layoutList.remove(listItemRoot.index)
+                        onClicked: page.destructive(listItemRoot.name, () => page.layoutList.remove(listItemRoot.index))
                         icon.height: Kirigami.Units.iconSizes.small
                         display: Controls.AbstractButton.IconOnly
                     }
