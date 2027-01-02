@@ -7,7 +7,7 @@ import org.kde.kirigami as Kirigami
 import xkbeditor
 import org.kde.ki18n
 
-Item {
+Kirigami.Page {
     id: root
     property var variant
 
