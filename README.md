@@ -31,8 +31,11 @@ Check out https://github.com/Damglador/xkb-editor/releases for packages for your
 # Dependencies
 
 - kirigami (The KDE QML module, consequently all QML stuff)
-- qqc2-desktop-style
+- ki18n
+- kiconthemes
+- kcoreaddons
 - kitemmodels
+- qqc2-desktop-style
 - libxkbcommon
 
 # Run
