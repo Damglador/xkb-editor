@@ -14,6 +14,11 @@ Kirigami.Page {
 
     actions: [
         Kirigami.Action {
+            text: i18n("Reset")
+            icon.source: "edit-undo"
+            onTriggered: Bridge.registry.load(Bridge.registry.path)
+        },
+        Kirigami.Action {
             text: i18n("Save")
             icon.source: "document-save"
             onTriggered: Bridge.registry.write(Bridge.registry.path)
