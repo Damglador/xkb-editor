@@ -54,7 +54,7 @@ Kirigami.FormLayout {
 
         Kirigami.StyleHints.showFramedBackground: true
         Repeater {
-            model: form.configItem.countryList
+            model: form.configItem ? form.configItem.countryList : []
             delegate: Kirigami.Chip {
                 required property var modelData
                 text: modelData
@@ -70,7 +70,7 @@ Kirigami.FormLayout {
 
         Kirigami.StyleHints.showFramedBackground: true
         Repeater {
-            model: form.configItem.languageList
+            model: form.configItem ? form.configItem.languageList : []
             delegate: Kirigami.Chip {
                 required property var modelData
                 text: modelData
