@@ -11,7 +11,7 @@ EXTOPTS = --c++ --kde \
 --package-name=xkb-editor
 
 .PHONY: build
-build: pot
+build:
 	cmake -B build/
 	cmake --build build/ --parallel
 
