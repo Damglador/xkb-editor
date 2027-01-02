@@ -111,7 +111,7 @@ Kirigami.ScrollablePage {
                                 Layout.fillWidth: true
                             }
                             Controls.Button {
-                                visible: listItemRoot.hovered
+                                // visible: listItemRoot.hovered
                                 icon.source: "document-edit"
                                 onClicked: page.editVariant(listItemRoot.variant)
                             }
